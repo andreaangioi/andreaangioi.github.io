@@ -49,6 +49,7 @@
   "honorificSuffix": "MD, FASN",
   "jobTitle": "Nefrologo",
   "url": "https://andreaangioi.github.io/",
+  "image": "https://andreaangioi.github.io/photo.jpg",
   "worksFor": {
    "@type": "Hospital",
    "name": "ARNAS G. Brotzu",
@@ -73,7 +74,7 @@
 @media (prefers-color-scheme:dark){:root{--ground:#121614;--paper:#1A1F1C;--ink:#E6EBE7;--ink-2:#B3BDB7;--ink-3:#88938D;--rule:#2D3531;--accent:#E389B0}}
 *{box-sizing:border-box}
 body{margin:0;background:var(--ground);color:var(--ink);font:17px/1.65 var(--sans);padding-inline:20px}
-main{max-width:760px;margin:0 auto;padding-block:40px 72px;display:grid;gap:36px}
+main{max-width:760px;margin:0 auto;padding-block:20px 72px;display:grid;gap:34px}
 h1,h2{font-family:var(--serif);font-weight:600;line-height:1.2;margin:0;text-wrap:balance}
 h1{font-size:clamp(1.8rem,4.5vw,2.5rem)}
 h2{font-size:1.3rem;padding-bottom:8px;border-bottom:1px solid var(--rule)}
@@ -88,15 +89,44 @@ ul{margin:0;padding-left:1.1em;display:grid;gap:8px}
 .src li{font-size:.94rem}
 .others{display:flex;flex-wrap:wrap;gap:6px 18px;font-size:.95rem}
 footer{font-size:.85rem;color:var(--ink-3)}
+.top{display:flex;flex-wrap:wrap;gap:6px 18px;align-items:center;font-size:.93rem;padding-bottom:14px;border-bottom:1px solid var(--rule)}
+.top a{text-decoration:none}.top a:hover{text-decoration:underline}
+.top .here{color:var(--ink);font-weight:600}
+.top .lang{margin-left:auto;border:1px solid var(--rule);border-radius:4px;padding:2px 10px;background:var(--paper)}
+.who{display:grid;grid-template-columns:auto 1fr;gap:16px;align-items:center;margin-bottom:22px}
+.who img{width:76px;height:76px;border-radius:50%;object-fit:cover;border:1px solid var(--rule);display:block}
+.who .n{font:600 1.12rem var(--serif)}
+.who .n a{color:var(--ink);text-decoration:none}
+.who .r{color:var(--ink-2);font-size:.93rem;line-height:1.45}
+.access h2{border:0;padding:0;font-size:1.05rem}
+.access .box{border-left:3px solid var(--accent)}
+@media (max-width:560px){.top .lang{margin-left:0}}
 </style>
 </head>
 <body>
 <main>
+<nav class="top" aria-label="Pagine">
+    <a href="./">Profilo</a>
+    <a href="rene-policistico.html">Rene policistico (ADPKD)</a>
+    <span class="here">Biopsia renale</span>
+    <a href="mgrs.html">MGRS</a>
+    <a href="glomerulopatia-c3.html">Glomerulopatia da C3</a>
+    <a class="lang" href="./" hreflang="en" lang="en">English</a>
+</nav>
 <header>
-  <p class="crumb"><a href="./">Andrea Angioi, MD, FASN</a> · nefrologo, ARNAS G. Brotzu, Cagliari</p>
+  <div class="who">
+    <a href="./"><img src="photo.jpg" alt="Andrea Angioi" width="76" height="76"></a>
+    <div><p class="n"><a href="./">Andrea Angioi, MD, FASN</a></p><p class="r">Nefrologo · ARNAS G. Brotzu, Cagliari · Fellow dell'American Society of Nephrology</p></div>
+  </div>
   <h1>Biopsia renale ecoguidata a Cagliari</h1>
   <p class="lead">All'ARNAS G. Brotzu di Cagliari eseguo biopsie renali ecoguidate dal 2017, su rene nativo e su rene trapiantato, anche in età pediatrica.</p>
 </header>
+
+<section class="access">
+  <h2>Come si accede</h2>
+  <div class="box"><p>L'indicazione alla biopsia la pone il nefrologo dopo una visita, valutando esami, pressione arteriosa, terapia anticoagulante o antiaggregante ed ecografia renale.</p>
+<p>I colleghi che vogliono discutere un caso possono scrivermi a <a href="mailto:andrea.angioi@aob.it">andrea.angioi@aob.it</a>.</p></div>
+</section>
 
 <section>
   <h2>A cosa serve</h2>
@@ -111,27 +141,12 @@ footer{font-size:.85rem;color:var(--ink-3)}
   <h2>Ipnosi clinica</h2>
   <p>Fra aprile 2019 e dicembre 2023, 45 pazienti hanno fatto la biopsia con il supporto dell'ipnosi clinica. Oltre il 90% ha riferito di non aver percepito la procedura e il 60% di non aver avuto dolore; l'ansia misurata dopo l'esame era più bassa (p = 0,001) e in questo gruppo non ci sono state complicanze. Sono numeri piccoli, senza gruppo di controllo randomizzato.</p>
 </section>
-<section>
-  <h2>Come si accede</h2>
-  <div class="box"><p>L'indicazione alla biopsia la pone il nefrologo dopo una visita, valutando esami, pressione arteriosa, terapia anticoagulante o antiaggregante ed ecografia renale.</p>
-<p>I colleghi che vogliono discutere un caso possono scrivermi a <a href="mailto:andrea.angioi@aob.it">andrea.angioi@aob.it</a>.</p></div>
-</section>
 
 <section>
   <h2>Fonti</h2>
   <ul class="src">
     <li>Angioi A, Mascia G, Sirigu D, Cao R, Bianco P, Onnis D, Floris M, Cabiddu G, Pani A, Lepori N. Ultrasound-guided kidney biopsy: a ten-year retrospective single-center experience and the promising role of clinical hypnosis. <i>International Urology and Nephrology</i> 2025;57(2):553–559. <a href="https://doi.org/10.1007/s11255-024-04196-1">doi:10.1007/s11255-024-04196-1</a></li>
   </ul>
-</section>
-
-<section>
-  <h2>Altre pagine</h2>
-  <nav class="others" aria-label="Altre pagine">
-    <a href="rene-policistico.html">Rene policistico (ADPKD)</a>
-    <a href="mgrs.html">MGRS</a>
-    <a href="glomerulopatia-c3.html">Glomerulopatia da C3</a>
-    <a href="./">Profilo e pubblicazioni</a>
-  </nav>
 </section>
 
 <footer>Pagina informativa: non sostituisce la visita medica. Scritta da Andrea Angioi. Ultimo aggiornamento: 20 dicembre 2026.</footer>

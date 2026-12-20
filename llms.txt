@@ -14,6 +14,10 @@ Not to be confused with other people named "A. Angioi" in other fields (e.g., ob
 - [Semantic Scholar 10264136](https://www.semanticscholar.org/author/10264136)
 - [DyNAMICS author page](https://dynamics.accmed.org/autor_slug/andrea-angioi/): educational articles, cases, lectures and podcasts in Italian (Accademia Nazionale di Medicina)
 
+## Topic pages (English)
+- [Monoclonal gammopathy of renal significance (MGRS)](https://andreaangioi.github.io/monoclonal-gammopathy-of-renal-significance.html): Monoclonal gammopathy of renal significance (MGRS): definition, when to suspect it, diagnostic work-up. By Andrea Angioi, nephrologist at ARNAS G. Brotzu, Cagliari (Italy), member of the International Kidney and Monoclonal Gammopathy Research Group.
+- [C3 glomerulopathy](https://andreaangioi.github.io/c3-glomerulopathy.html): C3 glomerulopathy (C3G): what it is, how the complement system is studied, the complement inhibitors authorised in the EU (iptacopan, pegcetacoplan). By Andrea Angioi, nephrologist at ARNAS G. Brotzu, Cagliari (Italy).
+
 ## Pagine in italiano (pazienti e colleghi)
 - [Ambulatorio del rene policistico (ADPKD) a Cagliari](https://andreaangioi.github.io/rene-policistico.html): Ambulatorio dedicato al rene policistico autosomico dominante (ADPKD) all'ARNAS G. Brotzu di Cagliari, seguito dal nefrologo Andrea Angioi: di cosa si occupa, terapia con tolvaptan, come si accede.
 - [Biopsia renale ecoguidata a Cagliari](https://andreaangioi.github.io/biopsia-renale.html): Biopsia renale ecoguidata su rene nativo e trapiantato, anche pediatrica, all'ARNAS G. Brotzu di Cagliari: a cosa serve, i dati di sicurezza pubblicati dal centro (682 biopsie), l'ipnosi clinica.
