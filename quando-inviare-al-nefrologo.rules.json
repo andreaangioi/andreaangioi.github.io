@@ -1,0 +1,334 @@
+{
+  "name": "Quando inviare al nefrologo — regole deterministiche",
+  "version": "0.2.0",
+  "date": "2026-12-20",
+  "status": "in collaudo; l'abbinamento criterio → classe di priorità è una proposta dell'autore",
+  "author": "Andrea Angioi, MD, FASN — nefrologo, ARNAS G. Brotzu, Cagliari",
+  "language": "it",
+  "primary_source": {
+    "citation": "KDIGO 2024 Clinical Practice Guideline for the Evaluation and Management of Chronic Kidney Disease. Kidney Int. 2024;105(4S):S117–S314. doi:10.1016/j.kint.2023.10.018",
+    "summary_pdf": "https://kdigo.org/wp-content/uploads/2026/05/KDIGO-2024-CKD-Guideline-Summary-Recommendations-and-Practice-Points.pdf"
+  },
+  "national_source": {
+    "citation": "Documento di indirizzo per il percorso preventivo diagnostico terapeutico assistenziale (PPDTA) della malattia renale cronica (MRC). Accordo Stato-Regioni, Rep. Atti n. 61/CSR del 17 aprile 2025.",
+    "url": "https://www.statoregioni.it/it/conferenza-stato-regioni/sedute-2025/seduta-del-17-aprile-2025/atti-17-aprile-2025/repertorio-atto-n-61csr/",
+    "used_for": "equazione eGFR (CKD-EPI 2021), rapida progressione (>15% in 3 mesi), esami per l'invio (Tabella 2), controlli minimi l'anno (Tabella 3)"
+  },
+  "equations": {
+    "egfr": {
+      "name": "CKD-EPI 2021 (creatinina, senza variabile etnica)",
+      "formula": "142 × min(Scr/κ,1)^α × max(Scr/κ,1)^−1.200 × 0.9938^età × 1.012 [se donna]; κ 0.7 F / 0.9 M; α −0.241 F / −0.302 M; Scr in mg/dL",
+      "source": "Inker LA et al. N Engl J Med 2021;385:1737–1749"
+    },
+    "kfre": {
+      "name": "Kidney Failure Risk Equation, 4 variabili, calibrazione non nordamericana",
+      "formula": "rischio = 1 − S0^exp(−0.2201×(età/10−7.036) + 0.2467×(maschio−0.5642) − 0.5567×(eGFR/5−7.222) + 0.4510×(ln ACR[mg/g]−5.137))",
+      "baseline_survival": {
+        "2y": 0.9832,
+        "5y": 0.9365
+      },
+      "valid_range": "adulti, eGFR 10–59 mL/min/1,73 m², ACR > 0",
+      "source": "Tangri N et al. JAMA 2016;315:164–174 (calibrazione non nordamericana)"
+    },
+    "acr_conversion": "mg/mmol × 8.84 = mg/g"
+  },
+  "priority_classes": {
+    "PS": {
+      "label": "Pronto Soccorso / contatto diretto",
+      "time": "oggi",
+      "note": "Non è una classe di prescrizione: non usare l'impegnativa ordinaria."
+    },
+    "U": {
+      "label": "Urgente",
+      "time": "entro 72 ore"
+    },
+    "B": {
+      "label": "Breve",
+      "time": "entro 10 giorni"
+    },
+    "D": {
+      "label": "Differibile",
+      "time": "entro 30 giorni"
+    },
+    "P": {
+      "label": "Programmabile",
+      "time": "entro 120 giorni"
+    },
+    "MMG": {
+      "label": "Gestione del medico di medicina generale",
+      "time": "ricontrollo programmato"
+    }
+  },
+  "class_mapping_note": "Né KDIGO né il PPDTA definiscono tempi di invio: l'abbinamento criterio → classe U/B/D/P è una proposta dell'autore. I tempi delle classi sono quelli del Piano nazionale di governo delle liste di attesa.",
+  "parameters": {
+    "kfre_5y_referral_pct": 5,
+    "kfre_5y_referral_note": "KDIGO PP 2.2.1 indica 3–5%; scelto 5% per contenere gli invii inappropriati.",
+    "kfre_2y_multidisciplinary_pct": 10,
+    "kfre_2y_krt_prep_pct": 40,
+    "egfr_referral": 30,
+    "egfr_kidney_failure": 15,
+    "egfr_decline_pct": 20,
+    "egfr_decline_pct_after_hemodynamic_therapy": 30,
+    "ppdta_rapid_decline_pct": 15,
+    "ppdta_rapid_decline_max_days": 100,
+    "acr_sustained_mg_g": 700,
+    "acr_with_haematuria_mg_g": 300,
+    "acr_nephrotic_mg_g": 2200,
+    "acr_doubling_baseline_mg_g": 300,
+    "aki_abs_rise_mg_dl_48h": 0.3,
+    "aki_ratio_7d": 1.5,
+    "potassium_emergency": 6.5,
+    "antihypertensives_refractory": 4,
+    "chronicity_days": 90,
+    "egfr_very_low": 10,
+    "scr_plausible_max_mg_dl": 15,
+    "potassium_moderate": 6,
+    "potassium_low_emergency": 2.5,
+    "potassium_low_moderate": 3,
+    "potassium_plausible_min": 1.5,
+    "potassium_plausible_max": 9,
+    "scr_plausible_min_mg_dl": 0.2
+  },
+  "rules": [
+    {
+      "id": "PS-AKI",
+      "class": "PS",
+      "label": "Possibile danno renale acuto (AKI)",
+      "test": "creatinina aumentata ≥0,3 mg/dL in 48 ore oppure ≥1,5 volte in 7 giorni, oppure segnalata dal medico",
+      "cite": "KDIGO AKI 2012, definizione di AKI"
+    },
+    {
+      "id": "PS-K",
+      "class": "PS",
+      "label": "Potassio a rischio aritmico",
+      "test": "K ≥6,5 o <2,5 mmol/L, oppure alterazioni ECG",
+      "cite": "UK Kidney Association, iperkaliemia (2023); soglia dell'ipokaliemia: scelta dell'autore"
+    },
+    {
+      "id": "PS-FLAG",
+      "class": "PS",
+      "label": "Segni di allarme",
+      "test": "oligoanuria, sovraccarico/edema polmonare, sintomi uremici, sospetta glomerulonefrite rapidamente progressiva",
+      "cite": "Buona pratica clinica; PPDTA MRC 2025 (invio al Pronto Soccorso in caso di urgenze)"
+    },
+    {
+      "id": "PS-G5NEW",
+      "class": "PS",
+      "label": "eGFR <15 di nuovo riscontro",
+      "test": "eGFR <15 senza un valore <15 documentato da ≥3 mesi: non si può escludere un danno acuto",
+      "cite": "KDIGO AKI 2012; KDIGO 2024 PP 1.1.3.1 (cronicità: almeno 3 mesi)"
+    },
+    {
+      "id": "U-AKD",
+      "class": "U",
+      "label": "Malattia renale acuta (AKD)",
+      "test": "creatinina aumentata ≥1,5 volte tra 8 e 90 giorni",
+      "cite": "KDIGO AKI 2012 / consenso sulla malattia renale acuta (AKD)"
+    },
+    {
+      "id": "U-K",
+      "class": "U",
+      "label": "Potassio moderatamente alterato",
+      "test": "K 6,0–6,4 o 2,5–2,9 mmol/L senza alterazioni ECG: ripetere subito con ECG",
+      "cite": "UK Kidney Association, iperkaliemia (2023); soglia dell'ipokaliemia: scelta dell'autore"
+    },
+    {
+      "id": "U-NEPH",
+      "class": "U",
+      "label": "Sindrome nefrosica di nuova insorgenza",
+      "test": "ACR ≥2200 mg/g con edemi o ipoalbuminemia",
+      "cite": "Buona pratica clinica; KDIGO 2021 Glomerular Diseases"
+    },
+    {
+      "id": "U-G5",
+      "class": "U",
+      "label": "eGFR <10 cronico non seguito",
+      "test": "eGFR <10 già <15 da ≥3 mesi, paziente non seguito",
+      "cite": "KDIGO 2024 Figura 48; classe anticipata per la gravità"
+    },
+    {
+      "id": "U-SED",
+      "class": "U",
+      "label": "Sedimento attivo con funzione in peggioramento",
+      "test": "cilindri eritrocitari o >20 GR/campo non spiegati e calo eGFR >20%",
+      "cite": "KDIGO 2024 Figura 48; PP 2.1.3"
+    },
+    {
+      "id": "B-G5",
+      "class": "B",
+      "label": "eGFR <15 cronico non seguito dal nefrologo",
+      "test": "eGFR 10–14, già <15 da ≥3 mesi",
+      "cite": "KDIGO 2024 Figura 48"
+    },
+    {
+      "id": "B-SED",
+      "class": "B",
+      "label": "Ematuria glomerulare",
+      "test": "cilindri eritrocitari, oppure >20 GR/campo persistenti e non spiegati",
+      "cite": "KDIGO 2024 Figura 48"
+    },
+    {
+      "id": "B-NEPHRANGE",
+      "class": "B",
+      "label": "Albuminuria in range nefrosico",
+      "test": "ACR ≥2200 mg/g senza edemi",
+      "cite": "KDIGO 2024 Figura 48 (ACR >700 mg/g); classe anticipata per l'entità"
+    },
+    {
+      "id": "B-KFRE40",
+      "class": "B",
+      "label": "Rischio a 2 anni di dialisi o trapianto >40%",
+      "test": "KFRE 2 anni >40%",
+      "cite": "KDIGO 2024 PP 2.2.3"
+    },
+    {
+      "id": "D-G4",
+      "class": "D",
+      "label": "eGFR <30",
+      "test": "eGFR <30 mL/min/1,73 m²",
+      "cite": "KDIGO 2024 Figura 48; PPDTA MRC 2025 (MRC severa)"
+    },
+    {
+      "id": "D-ACR700",
+      "class": "D",
+      "label": "Albuminuria elevata",
+      "test": "ACR >700 mg/g sostenuto",
+      "cite": "KDIGO 2024 Figura 48"
+    },
+    {
+      "id": "D-ACRHEM",
+      "class": "D",
+      "label": "Albuminuria con ematuria",
+      "test": "ACR ≥300 mg/g con ematuria",
+      "cite": "KDIGO 2024 Figura 48"
+    },
+    {
+      "id": "D-ACRDOUBLE",
+      "class": "D",
+      "label": "Raddoppio dell'albuminuria",
+      "test": "ACR raddoppiato rispetto a un valore precedente ≥300 mg/g",
+      "cite": "KDIGO 2024 Figura 48; PP 2.1.5"
+    },
+    {
+      "id": "D-DECLINE",
+      "class": "D",
+      "label": "Calo di eGFR non spiegato",
+      "test": "calo >20%, oppure >30% dopo avvio di RASi/SGLT2i/finerenone",
+      "cite": "KDIGO 2024 Figura 48; PP 2.1.3–2.1.4"
+    },
+    {
+      "id": "D-PPDTA15",
+      "class": "D",
+      "label": "Rapida progressione secondo il PPDTA",
+      "test": "perdita di eGFR >15% fra due prelievi distanti non più di 3 mesi, senza causa reversibile",
+      "cite": "PPDTA MRC 2025 (perdita di VFG >15% in 3 mesi)"
+    },
+    {
+      "id": "D-KFRE10",
+      "class": "D",
+      "label": "Rischio a 2 anni di dialisi o trapianto >10%",
+      "test": "KFRE 2 anni >10%",
+      "cite": "KDIGO 2024 PP 2.2.2"
+    },
+    {
+      "id": "D-HTN",
+      "class": "D",
+      "label": "Ipertensione refrattaria",
+      "test": "pressione non a target con ≥4 antipertensivi",
+      "cite": "KDIGO 2024 Figura 48"
+    },
+    {
+      "id": "D-K",
+      "class": "D",
+      "label": "Potassio persistentemente alterato",
+      "test": "iper- o ipokaliemia persistente nonostante correzione",
+      "cite": "KDIGO 2024 Figura 48"
+    },
+    {
+      "id": "P-KFRE5",
+      "class": "P",
+      "label": "Rischio a 5 anni di dialisi o trapianto sopra soglia",
+      "test": "KFRE 5 anni ≥ soglia scelta (5%)",
+      "cite": "KDIGO 2024 PP 2.2.1"
+    },
+    {
+      "id": "P-HERED",
+      "class": "P",
+      "label": "Sospetta malattia renale ereditaria",
+      "test": "es. rene policistico, familiarità per malattia renale",
+      "cite": "KDIGO 2024 Figura 48"
+    },
+    {
+      "id": "P-STONES",
+      "class": "P",
+      "label": "Calcolosi ricorrente o estesa",
+      "test": "",
+      "cite": "KDIGO 2024 Figura 48"
+    },
+    {
+      "id": "P-CAUSE",
+      "class": "P",
+      "label": "Causa della malattia renale non chiara",
+      "test": "",
+      "cite": "KDIGO 2024 Figura 48; PPDTA MRC 2025 (approfondimento diagnostico)"
+    },
+    {
+      "id": "P-COMPL",
+      "class": "P",
+      "label": "Complicanze della malattia renale cronica",
+      "test": "anemia, acidosi, malattia minerale-ossea, malnutrizione",
+      "cite": "KDIGO 2024 Figura 48"
+    }
+  ],
+  "exams_for_referral": {
+    "source": "PPDTA MRC 2025, Tabella 2",
+    "ppdta": [
+      "Emocromo con formula",
+      "Creatinina con eGFR (CKD-EPI): ultimi due valori con data",
+      "Colesterolo totale, colesterolo HDL, trigliceridi",
+      "Sodio, potassio, calcio, fosforo",
+      "PTH, acido urico",
+      "Emogasanalisi venosa, se possibile",
+      "Esame urine completo",
+      "ACR su urina del primo mattino"
+    ],
+    "author_additions": [
+      "Ecografia renale e vescicale",
+      "Elenco completo della terapia in corso"
+    ]
+  },
+  "monitoring_table": {
+    "note": "Numero minimo di controlli l'anno per categoria di eGFR e di albuminuria",
+    "source": "PPDTA MRC 2025, Tabella 3",
+    "G1": {
+      "A1": "0–1",
+      "A2": "1",
+      "A3": "1 o più"
+    },
+    "G2": {
+      "A1": "0–1",
+      "A2": "1",
+      "A3": "1 o più"
+    },
+    "G3a": {
+      "A1": "1",
+      "A2": "1",
+      "A3": "2"
+    },
+    "G3b": {
+      "A1": "1–2",
+      "A2": "2",
+      "A3": "2 o più"
+    },
+    "G4": {
+      "A1": "2",
+      "A2": "2",
+      "A3": "3"
+    },
+    "G5": {
+      "A1": "4 o più",
+      "A2": "4 o più",
+      "A3": "4 o più"
+    }
+  }
+}
