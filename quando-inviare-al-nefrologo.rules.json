@@ -1,6 +1,6 @@
 {
   "name": "Quando inviare al nefrologo — regole deterministiche",
-  "version": "0.3.0",
+  "version": "0.3.1",
   "date": "2026-12-20",
   "status": "in collaudo; l'abbinamento criterio → classe di priorità è una proposta dell'autore",
   "author": "Andrea Angioi, MD, FASN — nefrologo, ARNAS G. Brotzu, Cagliari",
@@ -347,7 +347,7 @@
       "A3": "3"
     },
     "G5": {
-      "A1": "4 o più",
+      "A1": "4",
       "A2": "4 o più",
       "A3": "4 o più"
     }
