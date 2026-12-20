@@ -1,6 +1,6 @@
 {
   "name": "Quando inviare al nefrologo — regole deterministiche",
-  "version": "0.2.3",
+  "version": "0.3.0",
   "date": "2026-12-20",
   "status": "in collaudo; l'abbinamento criterio → classe di priorità è una proposta dell'autore",
   "author": "Andrea Angioi, MD, FASN — nefrologo, ARNAS G. Brotzu, Cagliari",
@@ -37,6 +37,10 @@
       "label": "Pronto Soccorso / contatto diretto",
       "time": "oggi",
       "note": "Non è una classe di prescrizione: non usare l'impegnativa ordinaria."
+    },
+    "PED": {
+      "label": "Età pediatrica: nefrologo pediatrico",
+      "time": "KDIGO non indica tempi: priorità da concordare con il centro di nefrologia pediatrica"
     },
     "U": {
       "label": "Urgente",
@@ -77,6 +81,9 @@
     "acr_doubling_baseline_mg_g": 300,
     "aki_abs_rise_mg_dl_48h": 0.3,
     "aki_ratio_7d": 1.5,
+    "akd_scr_ratio_over": 1.5,
+    "akd_egfr_decline_pct": 35,
+    "paediatric_acr_mg_g": 30,
     "potassium_emergency": 6.5,
     "antihypertensives_refractory": 4,
     "chronicity_days": 90,
@@ -122,8 +129,8 @@
       "id": "U-AKD",
       "class": "U",
       "label": "Malattia renale acuta (AKD)",
-      "test": "creatinina aumentata ≥1,5 volte tra 8 e 90 giorni",
-      "cite": "KDIGO AKI 2012 / consenso sulla malattia renale acuta (AKD)"
+      "test": "creatinina aumentata di oltre il 50% oppure eGFR ridotto di almeno il 35%, entro 3 mesi, senza i criteri di AKI",
+      "cite": "KDIGO, conferenza di consenso sull'AKD (Lameire et al., Kidney Int 2021;100:516–526)"
     },
     {
       "id": "U-K",
@@ -213,7 +220,7 @@
       "id": "D-DECLINE",
       "class": "D",
       "label": "Calo di eGFR non spiegato",
-      "test": "calo >20%, oppure >30% dopo avvio di RASi/SGLT2i/finerenone",
+      "test": "calo >20% (>30% dopo avvio di RASi/SGLT2i/finerenone) fra due valori distanti almeno 3 mesi",
       "cite": "KDIGO 2024 Figura 48; PP 2.1.3–2.1.4"
     },
     {
@@ -278,6 +285,20 @@
       "label": "Complicanze della malattia renale cronica",
       "test": "anemia, acidosi, malattia minerale-ossea, malnutrizione",
       "cite": "KDIGO 2024 Figura 48"
+    },
+    {
+      "id": "V-RECHECK",
+      "class": "MMG",
+      "label": "Variazione da valutare e ricontrollare",
+      "test": "calo di eGFR oltre la variabilità attesa fra due valori distanti meno di 3 mesi, senza criteri di AKI o AKD",
+      "cite": "KDIGO 2024 PP 2.1.3–2.1.4 (va valutato); Figura 48 chiede un calo «sustained» per l'invio; PP 1.1.3.2"
+    },
+    {
+      "id": "PED-REF",
+      "class": "PED",
+      "label": "Criteri di invio al nefrologo pediatrico",
+      "test": "almeno una delle circostanze del Practice Point 5.1.2",
+      "cite": "KDIGO 2024 PP 5.1.2"
     }
   ],
   "exams_for_referral": {

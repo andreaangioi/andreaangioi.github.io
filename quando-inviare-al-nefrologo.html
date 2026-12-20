@@ -23,7 +23,7 @@
   --ink:#13232b; --muted:#566872; --paper:#f4f7f7; --card:#ffffff; --line:#d5dfe1; --accent:#0d5f66;
   --font-body:"Public Sans",system-ui,-apple-system,"Segoe UI",sans-serif;
   --font-num:"IBM Plex Mono",ui-monospace,Menlo,monospace;
-  --c-PS:#7f1d1d; --c-U:#c0262d; --c-B:#c2560c; --c-D:#a46a00; --c-P:#1f5fae; --c-MMG:#2f7a46; --c-INC:#5b6670;
+  --c-PS:#7f1d1d; --c-U:#c0262d; --c-B:#c2560c; --c-D:#a46a00; --c-P:#1f5fae; --c-MMG:#2f7a46; --c-INC:#5b6670; --c-PED:#6b3fa0;
   --tint:.10; --r:8px; --r2:6px;
   color-scheme:light;
 }
@@ -96,7 +96,7 @@ footer h2{font-size:13px;letter-spacing:.04em;text-transform:uppercase;margin:8p
 html[data-skin] header{max-width:none;margin:0;padding:22px max(20px,calc((100% - 1140px)/2)) 18px}
 html[data-skin] header p,html[data-skin] .proto{color:inherit;opacity:.9;border-color:currentColor}
 html[data-skin="pa"]{color-scheme:light;--font-body:"Titillium Web",system-ui,sans-serif;--font-num:"Titillium Web",sans-serif;--ink:#17324d;--muted:#5c6f82;--paper:#fff;--card:#f5f7fa;--line:#d6dce3;--accent:#0066cc;--r:4px;--r2:4px;
- --c-PS:#a1001a;--c-U:#d9364f;--c-B:#cc7a00;--c-D:#a66300;--c-P:#0066cc;--c-MMG:#008055}
+ --c-PS:#a1001a;--c-U:#d9364f;--c-B:#cc7a00;--c-D:#a66300;--c-P:#0066cc;--c-MMG:#008055;--c-PED:#6b3fa0}
 html[data-skin="pa"] header{background:#0066cc;color:#fff}
 html[data-skin="pa"] h1{font-size:34px;font-weight:700}
 html[data-skin="pa"] fieldset{background:#fff;border-left:4px solid var(--accent)}
@@ -108,7 +108,7 @@ input[aria-invalid=true]{border-color:#b00020;background:#fff5f5}
 </head>
 <body>
 <header>
-  <span class="proto">Versione 0.2.3 · strumento personale in collaudo · non è un servizio di ARES, ASL o Ministero</span>
+  <span class="proto">Versione 0.3 · strumento personale in collaudo · non è un servizio di ARES, ASL o Ministero</span>
   <h1>Quando inviare al nefrologo</h1>
   <p>Per il medico di medicina generale: inserisci gli esami, ottieni il criterio che si applica (KDIGO 2024 e PPDTA italiano della malattia renale cronica), la classe di priorità e il testo per l'impegnativa. I dati restano nel tuo browser.</p>
   <p class="by">Di <a href="./">Andrea Angioi, MD, FASN</a> · nefrologo, ARNAS G. Brotzu, Cagliari</p>
@@ -141,6 +141,18 @@ input[aria-invalid=true]{border-color:#b00020;background:#fff5f5}
         <div class="f"><label for="age">Età (anni)</label><input type="text" inputmode="numeric" autocomplete="off" id="age"></div>
         <div class="f"><label for="sex">Sesso</label><select id="sex"><option value="M">Maschio</option><option value="F">Femmina</option></select></div>
         <div class="f wide"><label class="chk"><input type="checkbox" id="followed"> Già seguito da un nefrologo</label></div>
+      </div>
+    </fieldset>
+
+    <fieldset id="pedBox" hidden>
+      <legend>Sotto i 18 anni</legend>
+      <p class="hint" style="margin:0 0 8px">Circostanze di invio al nefrologo pediatrico (KDIGO 2024, Practice Point 5.1.2). ACR ed ematuria si leggono dai campi più in basso.</p>
+      <div class="checks">
+        <label class="chk"><input type="checkbox" id="pedEgfr"> Calo sostenuto dell'eGFR</label>
+        <label class="chk"><input type="checkbox" id="pedHtn"> Ipertensione</label>
+        <label class="chk"><input type="checkbox" id="pedCakut"> Ostruzione o anomalie del rene e delle vie urinarie</label>
+        <label class="chk"><input type="checkbox" id="pedCkd"> Malattia renale cronica nota o sospetta</label>
+        <label class="chk"><input type="checkbox" id="pedUti"> Infezioni urinarie ricorrenti</label>
       </div>
     </fieldset>
 
@@ -202,7 +214,8 @@ input[aria-invalid=true]{border-color:#b00020;background:#fff5f5}
 <footer>
   <p><strong>Supporto alla decisione, non decisione.</strong> Non sostituisce il giudizio clinico né il contatto diretto con il nefrologo nei casi dubbi. Strumento per medici; non per pazienti.</p>
   <h2>Fonti</h2>
-  <p><strong>KDIGO 2024</strong> Clinical Practice Guideline for the Evaluation and Management of Chronic Kidney Disease (Kidney Int 2024;105(4S):S117–S314, <a href="https://doi.org/10.1016/j.kint.2023.10.018">doi:10.1016/j.kint.2023.10.018</a>): Practice Point 5.1.1 e Figura 48 per le circostanze di invio; Practice Point 2.1.3–2.1.5 per le variazioni di eGFR e ACR; Practice Point 2.2.1–2.2.3 per le soglie di rischio.</p>
+  <p><strong>KDIGO 2024</strong> Clinical Practice Guideline for the Evaluation and Management of Chronic Kidney Disease (Kidney Int 2024;105(4S):S117–S314, <a href="https://doi.org/10.1016/j.kint.2023.10.018">doi:10.1016/j.kint.2023.10.018</a>): Practice Point 5.1.1 e Figura 48 per le circostanze di invio; Practice Point 2.1.3–2.1.5 per le variazioni di eGFR e ACR; Practice Point 2.2.1–2.2.3 per le soglie di rischio; Practice Point 5.1.2 per i minori di 18 anni.</p>
+  <p><strong>KDIGO, AKI e AKD.</strong> I criteri di AKI (creatinina +0,3 mg/dL in 48 ore o ×1,5 in 7 giorni) sono quelli della linea guida KDIGO 2012. La malattia renale acuta (AKD: creatinina aumentata di oltre il 50% o eGFR ridotto di almeno il 35%, per non più di 3 mesi) segue la conferenza di consenso KDIGO (Lameire et al., Kidney Int 2021;100:516–526, <a href="https://doi.org/10.1016/j.kint.2021.06.028">doi:10.1016/j.kint.2021.06.028</a>). Un calo di eGFR oltre il 20% fra due valori distanti meno di 3 mesi, senza criteri di AKI o AKD, non è ancora un criterio di invio: KDIGO chiede di valutarlo (Practice Point 2.1.3) e riserva l'invio al calo che si conferma (Figura 48).</p>
   <p><strong>PPDTA MRC</strong>: «Documento di indirizzo per il percorso preventivo diagnostico terapeutico assistenziale (PPDTA) della malattia renale cronica», Accordo Stato-Regioni, <a href="https://www.statoregioni.it/it/conferenza-stato-regioni/sedute-2025/seduta-del-17-aprile-2025/atti-17-aprile-2025/repertorio-atto-n-61csr/">Rep. Atti n. 61/CSR del 17 aprile 2025</a>. Da qui vengono l'equazione per l'eGFR, la definizione di rapida progressione (perdita di VFG &gt;15% in 3 mesi), gli esami da allegare all'invio e il numero minimo di controlli l'anno.</p>
   <p>eGFR con CKD-EPI 2021 senza variabile etnica (Inker, N Engl J Med 2021;385:1737–1749): vale per creatinina dosata con metodo enzimatico tracciabile IDMS; con massa muscolare molto alterata la stima è inaffidabile. KFRE a 4 variabili con calibrazione non nordamericana (Tangri, JAMA 2016;315:164–174), valido per eGFR 10–59. Potassio: UK Kidney Association, iperkaliemia nell'adulto (2023). AKI: KDIGO 2012.</p>
   <p>Le classi di priorità U, B, D e P e i loro tempi (72 ore, 10 giorni, 30 giorni per le visite, 120 giorni) sono quelle del Piano nazionale di governo delle liste di attesa. <strong>L'abbinamento fra criterio e classe è una proposta dell'autore</strong>: né KDIGO né il PPDTA indicano tempi di invio. Regole leggibili da macchina: <a href="quando-inviare-al-nefrologo.rules.json">rules.json</a>.</p>
@@ -211,7 +224,7 @@ input[aria-invalid=true]{border-color:#b00020;background:#fff5f5}
 
 <script id="rules" type="application/json">{
   "name": "Quando inviare al nefrologo — regole deterministiche",
-  "version": "0.2.3",
+  "version": "0.3.0",
   "date": "2026-12-20",
   "status": "in collaudo; l'abbinamento criterio → classe di priorità è una proposta dell'autore",
   "author": "Andrea Angioi, MD, FASN — nefrologo, ARNAS G. Brotzu, Cagliari",
@@ -248,6 +261,10 @@ input[aria-invalid=true]{border-color:#b00020;background:#fff5f5}
       "label": "Pronto Soccorso / contatto diretto",
       "time": "oggi",
       "note": "Non è una classe di prescrizione: non usare l'impegnativa ordinaria."
+    },
+    "PED": {
+      "label": "Età pediatrica: nefrologo pediatrico",
+      "time": "KDIGO non indica tempi: priorità da concordare con il centro di nefrologia pediatrica"
     },
     "U": {
       "label": "Urgente",
@@ -288,6 +305,9 @@ input[aria-invalid=true]{border-color:#b00020;background:#fff5f5}
     "acr_doubling_baseline_mg_g": 300,
     "aki_abs_rise_mg_dl_48h": 0.3,
     "aki_ratio_7d": 1.5,
+    "akd_scr_ratio_over": 1.5,
+    "akd_egfr_decline_pct": 35,
+    "paediatric_acr_mg_g": 30,
     "potassium_emergency": 6.5,
     "antihypertensives_refractory": 4,
     "chronicity_days": 90,
@@ -333,8 +353,8 @@ input[aria-invalid=true]{border-color:#b00020;background:#fff5f5}
       "id": "U-AKD",
       "class": "U",
       "label": "Malattia renale acuta (AKD)",
-      "test": "creatinina aumentata ≥1,5 volte tra 8 e 90 giorni",
-      "cite": "KDIGO AKI 2012 / consenso sulla malattia renale acuta (AKD)"
+      "test": "creatinina aumentata di oltre il 50% oppure eGFR ridotto di almeno il 35%, entro 3 mesi, senza i criteri di AKI",
+      "cite": "KDIGO, conferenza di consenso sull'AKD (Lameire et al., Kidney Int 2021;100:516–526)"
     },
     {
       "id": "U-K",
@@ -424,7 +444,7 @@ input[aria-invalid=true]{border-color:#b00020;background:#fff5f5}
       "id": "D-DECLINE",
       "class": "D",
       "label": "Calo di eGFR non spiegato",
-      "test": "calo >20%, oppure >30% dopo avvio di RASi/SGLT2i/finerenone",
+      "test": "calo >20% (>30% dopo avvio di RASi/SGLT2i/finerenone) fra due valori distanti almeno 3 mesi",
       "cite": "KDIGO 2024 Figura 48; PP 2.1.3–2.1.4"
     },
     {
@@ -489,6 +509,20 @@ input[aria-invalid=true]{border-color:#b00020;background:#fff5f5}
       "label": "Complicanze della malattia renale cronica",
       "test": "anemia, acidosi, malattia minerale-ossea, malnutrizione",
       "cite": "KDIGO 2024 Figura 48"
+    },
+    {
+      "id": "V-RECHECK",
+      "class": "MMG",
+      "label": "Variazione da valutare e ricontrollare",
+      "test": "calo di eGFR oltre la variabilità attesa fra due valori distanti meno di 3 mesi, senza criteri di AKI o AKD",
+      "cite": "KDIGO 2024 PP 2.1.3–2.1.4 (va valutato); Figura 48 chiede un calo «sustained» per l'invio; PP 1.1.3.2"
+    },
+    {
+      "id": "PED-REF",
+      "class": "PED",
+      "label": "Criteri di invio al nefrologo pediatrico",
+      "test": "almeno una delle circostanze del Practice Point 5.1.2",
+      "cite": "KDIGO 2024 PP 5.1.2"
     }
   ],
   "exams_for_referral": {
@@ -623,11 +657,11 @@ input[aria-invalid=true]{border-color:#b00020;background:#fff5f5}
       if (c[1] == null || c[1] <= 0) return;
       if (c[1] < P.scr_plausible_min_mg_dl) notes.push('Creatinina ' + c[0] + ' molto bassa (' + fmt(c[1], 2) + ' mg/dL): controlla l\'unità di misura (forse il valore era in mg/dL e hai selezionato µmol/L?). Con massa muscolare molto ridotta l\'eGFR da creatinina sovrastima la funzione.');
     });
-    if (x.age != null && x.age < 18) notes.push('Strumento per adulti. Nei minori KDIGO 2024 (PP 5.1.2) indica l\'invio al nefrologo pediatrico per ACR ≥30 mg/g confermato, ematuria persistente, qualsiasi calo sostenuto dell\'eGFR, ipertensione, anomalie delle vie urinarie, malattia renale nota o sospetta, infezioni urinarie ricorrenti.');
+    if (x.age != null && x.age < 18) notes.push('Sotto i 18 anni l\'eGFR non è calcolato (CKD-EPI vale per gli adulti; nei bambini servono equazioni pediatriche con la statura) e i criteri per adulti non si applicano. Valgono le circostanze del Practice Point 5.1.2 di KDIGO 2024: ACR ≥30 mg/g o PCR ≥200 mg/g confermati, ematuria persistente, qualsiasi calo sostenuto dell\'eGFR, ipertensione, ostruzione o anomalie delle vie urinarie, malattia renale cronica nota o sospetta, infezioni urinarie ricorrenti.');
     var acr = x.acrAvailable ? toMgG(x.acr, x.acrUnit) : null;
     var acrPrev = x.acrAvailable ? toMgG(x.acrPrev, x.acrUnit) : null;
 
-    if (eNow == null) missing.push('età (≥18 anni) e creatinina attuale');
+    if (eNow == null && !(x.age != null && x.age < 18)) missing.push('età e creatinina attuale');
     if (scrNow != null && scrNow > P.scr_plausible_max_mg_dl) notes.push('Creatinina di ' + fmt(scrNow, 1) + ' mg/dL: valore eccezionale. Controlla l\'unità di misura (forse è in µmol/L?). Se il valore è reale, il paziente va al Pronto Soccorso.');
 
     // ---- Pronto soccorso
@@ -636,7 +670,12 @@ input[aria-invalid=true]{border-color:#b00020;background:#fff5f5}
       if (interval <= 2 && scrNow - scrPrev >= P.aki_abs_rise_mg_dl_48h) aki = true;
       if (interval <= 7 && scrNow / scrPrev >= P.aki_ratio_7d) aki = true;
     }
-    var akd = !aki && scrNow != null && scrPrev != null && interval != null && interval > 7 && interval <= P.chronicity_days && scrNow / scrPrev >= P.aki_ratio_7d;
+    // ---- Andamento
+    var decline = null;
+    if (eNow != null && ePrev != null && ePrev > 0 && interval != null) decline = (ePrev - eNow) / ePrev * 100;
+    // AKD secondo il consenso KDIGO 2021: creatinina >50% oppure eGFR −35% o più, per non più di 3 mesi
+    var akd = !aki && scrNow != null && scrPrev != null && interval != null && interval <= P.chronicity_days
+      && (scrNow / scrPrev > P.akd_scr_ratio_over || (decline != null && decline >= P.akd_egfr_decline_pct));
     if (aki) hit('PS-AKI', x.flagAki ? 'segnalato dal medico' : 'aumento della creatinina compatibile con AKI tra i due prelievi');
     if (x.k != null && x.k >= P.potassium_emergency) hit('PS-K', 'K ' + fmt(x.k, 1) + ' mmol/L: iperkaliemia grave');
     if (x.k != null && x.k < P.potassium_low_emergency) hit('PS-K', 'K ' + fmt(x.k, 1) + ' mmol/L: ipokaliemia grave');
@@ -651,15 +690,12 @@ input[aria-invalid=true]{border-color:#b00020;background:#fff5f5}
     if (x.flagRpgn) flags.push('sospetta glomerulonefrite rapidamente progressiva');
     if (flags.length) hit('PS-FLAG', flags.join(', '));
 
-    // ---- Andamento
-    var decline = null;
-    if (eNow != null && ePrev != null && ePrev > 0 && interval != null) decline = (ePrev - eNow) / ePrev * 100;
     var declineThr = x.hemoTherapy ? P.egfr_decline_pct_after_hemodynamic_therapy : P.egfr_decline_pct;
     var activeSed = x.haem === 'casts' || x.haem === 'rbc20';
     var anyHaem = x.haem && x.haem !== 'none';
 
     // ---- Urgente
-    if (akd) hit('U-AKD', 'creatinina da ' + fmt(scrPrev, 2) + ' a ' + fmt(scrNow, 2) + ' mg/dL in ' + span(interval) + ' (×' + fmt(scrNow / scrPrev, 1) + ')');
+    if (akd) hit('U-AKD', 'creatinina da ' + fmt(scrPrev, 2) + ' a ' + fmt(scrNow, 2) + ' mg/dL in ' + span(interval) + ' (×' + fmt(scrNow / scrPrev, 1) + (decline != null ? ', eGFR −' + fmt(decline, 0) + '%' : '') + ')');
     if (x.k != null && x.k >= P.potassium_moderate && x.k < P.potassium_emergency && !x.flagEcgK) hit('U-K', 'K ' + fmt(x.k, 1) + ' mmol/L: ripeti oggi con ECG; se confermato con ECG alterato o paziente sintomatico, Pronto Soccorso');
     if (x.k != null && x.k >= P.potassium_low_emergency && x.k < P.potassium_low_moderate && !x.flagEcgK) hit('U-K', 'K ' + fmt(x.k, 1) + ' mmol/L: ripeti con ECG e magnesio; se sintomi (debolezza, palpitazioni) o ECG alterato, Pronto Soccorso');
     if (acr != null && acr >= P.acr_nephrotic_mg_g && x.oedema) hit('U-NEPH', 'ACR ' + fmt(acr, 0) + ' mg/g con edemi');
@@ -692,13 +728,21 @@ input[aria-invalid=true]{border-color:#b00020;background:#fff5f5}
     if (acr != null && acr > P.acr_sustained_mg_g && acr < P.acr_nephrotic_mg_g) hit('D-ACR700', 'ACR ' + fmt(acr, 0) + ' mg/g' + (acrPrev != null && acrPrev > P.acr_sustained_mg_g ? ' (confermato)' : ' — confermare su un secondo campione'));
     if (acr != null && acr >= P.acr_with_haematuria_mg_g && anyHaem && !activeSed) hit('D-ACRHEM', 'ACR ' + fmt(acr, 0) + ' mg/g con ematuria');
     if (acr != null && acrPrev != null && acrPrev >= P.acr_doubling_baseline_mg_g && acr >= 2 * acrPrev) hit('D-ACRDOUBLE', 'ACR da ' + fmt(acrPrev, 0) + ' a ' + fmt(acr, 0) + ' mg/g');
-    if (decline != null && decline > declineThr && !aki && !akd && !has(hits, 'U-SED') && !x.declineExplained) {
+    if (decline != null && decline > declineThr && interval >= P.chronicity_days && !aki && !akd && !has(hits, 'U-SED') && !x.declineExplained) {
       hit('D-DECLINE', 'eGFR da ' + fmt(ePrev, 0) + ' a ' + fmt(eNow, 0) + ' (−' + fmt(decline, 0) + '%' + (x.hemoTherapy ? ', soglia 30% per terapia emodinamica recente' : '') + ')');
     }
     // Rapida progressione secondo il PPDTA: >15% in non più di 3 mesi
     if (decline != null && decline > P.ppdta_rapid_decline_pct && interval != null && interval > 7 && interval <= P.ppdta_rapid_decline_max_days
         && !aki && !akd && !x.declineExplained && !x.hemoTherapy && !has(hits, 'D-DECLINE') && !has(hits, 'U-SED')) {
       hit('D-PPDTA15', 'eGFR da ' + fmt(ePrev, 0) + ' a ' + fmt(eNow, 0) + ' (−' + fmt(decline, 0) + '%) in ' + span(interval) + ' — confermare con un terzo valore');
+    }
+    // Calo oltre la variabilità attesa ma non ancora «sustained» (meno di 3 mesi, né AKI né AKD): si valuta e si ricontrolla
+    if (decline != null && decline > declineThr && interval < P.chronicity_days && !aki && !akd && !x.declineExplained
+        && !has(hits, 'D-PPDTA15') && !has(hits, 'U-SED')) {
+      hit('V-RECHECK', 'eGFR da ' + fmt(ePrev, 0) + ' a ' + fmt(eNow, 0) + ' (−' + fmt(decline, 0) + '%) in ' + span(interval)
+        + ': cerca una causa reversibile (disidratazione, FANS, farmaci, ostruzione) e ripeti la creatinina a breve; '
+        + (interval <= 7 ? 'se raggiunge +0,3 mg/dL in 48 ore o ×1,5 in 7 giorni è AKI. ' : '')
+        + 'L\'invio scatta se il calo si conferma');
     }
     if (k2 != null && k2 * 100 > P.kfre_2y_multidisciplinary_pct && !has(hits, 'B-KFRE40')) hit('D-KFRE10', 'KFRE 2 anni ' + pct(k2));
     if (x.nAntiHtn >= P.antihypertensives_refractory && x.bpUncontrolled) hit('D-HTN', x.nAntiHtn + ' farmaci, pressione non a target');
@@ -714,9 +758,26 @@ input[aria-invalid=true]{border-color:#b00020;background:#fff5f5}
     // ---- Classe finale
     var cls = 'MMG';
     for (var i = 0; i < ORDER.length; i++) { if (hits.some(function (h) { return h.cls === ORDER[i]; })) { cls = ORDER[i]; break; } }
-    hits.sort(function (a, b) { return ORDER.indexOf(a.cls) - ORDER.indexOf(b.cls); });
+    // ---- Età pediatrica: valgono solo le emergenze e le circostanze del PP 5.1.2
+    var paed = x.age != null && x.age < 18, paedNone = false;
+    if (paed) {
+      hits = hits.filter(function (h) { return h.cls === 'PS' || h.id === 'U-K'; });
+      var pc = [];
+      if (acr != null && acr >= P.paediatric_acr_mg_g) pc.push('ACR ' + fmt(acr, 0) + ' mg/g (≥30: da confermare su un campione del primo mattino, a bambino in buona salute)');
+      if (anyHaem) pc.push('ematuria (se persistente)');
+      if (x.pedEgfr) pc.push('calo sostenuto dell\'eGFR');
+      if (x.pedHtn || x.bpUncontrolled || x.nAntiHtn > 0) pc.push('ipertensione');
+      if (x.pedCakut) pc.push('ostruzione o anomalie del rene e delle vie urinarie');
+      if (x.pedCkd || x.hereditary || x.unclearCause || x.complications) pc.push('malattia renale cronica nota o sospetta');
+      if (x.pedUti) pc.push('infezioni urinarie ricorrenti');
+      if (pc.length) hit('PED-REF', pc.join('; '));
+      paedNone = !pc.length;
+      cls = hits.some(function (h) { return h.cls === 'PS'; }) ? 'PS' : hits.some(function (h) { return h.cls === 'U'; }) ? 'U' : 'PED';
+    }
+    var rank = function (c) { var i = ORDER.indexOf(c); return i < 0 ? 99 : i; };
+    hits.sort(function (a, b) { return rank(a.cls) - rank(b.cls); });
 
-    if (cls === 'MMG' && (!x.acrAvailable || eNow == null || noInterval)) cls = 'INC';
+    if (!paed && cls === 'MMG' && (!x.acrAvailable || eNow == null || noInterval)) cls = 'INC';
     if (noInterval) missing.push('tempo trascorso fra i due prelievi');
 
     // ---- Note e dati mancanti
@@ -734,7 +795,7 @@ input[aria-invalid=true]{border-color:#b00020;background:#fff5f5}
     var monitor = g && a ? RULES.monitoring_table[g][a] : null;
 
     return {
-      cls: cls, hits: hits, notes: notes, missing: missing,
+      cls: cls, hits: hits, notes: notes, missing: missing, paed: paed, paedNone: paedNone,
       egfr: eNow, egfrPrev: ePrev, decline: decline, interval: interval,
       acr: acr, g: g, a: a, kfre2: k2, kfre5: k5, monitor: monitor
     };
@@ -756,7 +817,7 @@ var CL = RULES.priority_classes;
 CL.INC = {label:'Dati incompleti', time:'completa gli esami'};
 var $ = function(id){return document.getElementById(id);};
 var nums = ['age','scrNow','scrPrev','acr','acrPrev','k','nAntiHtn'];
-var checks = ['flagAki','flagEcgK','flagOligo','flagOverload','flagUremic','flagRpgn','followed','hemoTherapy','declineExplained','noAcr','oedema','bpUncontrolled','kPersistent','hereditary','stones','unclearCause','complications'];
+var checks = ['flagAki','flagEcgK','flagOligo','flagOverload','flagUremic','flagRpgn','followed','hemoTherapy','declineExplained','noAcr','oedema','bpUncontrolled','kPersistent','hereditary','stones','unclearCause','complications','pedEgfr','pedHtn','pedCakut','pedCkd','pedUti'];
 var selects = ['sex','scrUnit','acrUnit','haem'];
 var UNIT = {giorni:1, mesi:30.44, anni:365.25};
 
@@ -790,6 +851,7 @@ var F = Engine.fmt, Pc = Engine.pct;
 function esc(s){return String(s).replace(/[&<>"]/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c];});}
 
 function referralText(r,x){
+  if(r.cls==='PED'){ var ph=r.hits.filter(function(h){return h.id==='PED-REF';})[0]; if(!ph) return ''; return 'Visita nefrologica pediatrica. Età '+F(x.age,0)+' anni. Circostanze di invio (KDIGO 2024, Practice Point 5.1.2): '+ph.detail+'.'; }
   if(r.cls==='MMG'||r.cls==='INC'||r.cls==='PS') return '';
   var parts=[];
   var stage = r.g ? 'MRC '+r.g+(r.a?r.a:'') : 'Malattia renale';
@@ -811,7 +873,9 @@ function exams(r){
 }
 function run(){
   var x=read(); var r=Engine.evaluate(x,RULES);
+  $('pedBox').hidden = !r.paed;
   var c=r.cls, meta=CL[c];
+  if(c==='PED' && r.paedNone) meta={label:'Età pediatrica', time:'nessuna circostanza di invio fra i dati inseriti: controlla l\'elenco «Sotto i 18 anni»'};
   var calc = r.egfr!=null ? 'eGFR CKD-EPI 2021: attuale '+F(r.egfr,0)+(r.egfrPrev!=null?' · precedente '+F(r.egfrPrev,0):'')+' mL/min/1,73 m²'+(r.decline!=null?' · variazione '+(r.decline>0?'−':'+')+F(Math.abs(r.decline),0)+'%':'') : '';
   $('calcEgfr').textContent = calc;
   var h='';
