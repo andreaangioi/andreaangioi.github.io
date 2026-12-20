@@ -14,6 +14,12 @@ Not to be confused with other people named "A. Angioi" in other fields (e.g., ob
 - [Semantic Scholar 10264136](https://www.semanticscholar.org/author/10264136)
 - [DyNAMICS author page](https://dynamics.accmed.org/autor_slug/andrea-angioi/): educational articles, cases, lectures and podcasts in Italian (Accademia Nazionale di Medicina)
 
+## Pagine in italiano (pazienti e colleghi)
+- [Ambulatorio del rene policistico (ADPKD) a Cagliari](https://andreaangioi.github.io/rene-policistico.html): Ambulatorio dedicato al rene policistico autosomico dominante (ADPKD) all'ARNAS G. Brotzu di Cagliari, seguito dal nefrologo Andrea Angioi: di cosa si occupa, terapia con tolvaptan, come si accede.
+- [Biopsia renale ecoguidata a Cagliari](https://andreaangioi.github.io/biopsia-renale.html): Biopsia renale ecoguidata su rene nativo e trapiantato, anche pediatrica, all'ARNAS G. Brotzu di Cagliari: a cosa serve, i dati di sicurezza pubblicati dal centro (682 biopsie), l'ipnosi clinica.
+- [Gammopatia monoclonale di significato renale (MGRS)](https://andreaangioi.github.io/mgrs.html): Gammopatia monoclonale di significato renale (MGRS): che cos'è, quando sospettarla, come si fa la diagnosi. Pagina di Andrea Angioi, nefrologo all'ARNAS G. Brotzu di Cagliari e membro dell'International Kidney and Monoclonal Gammopathy Research Group.
+- [Glomerulopatia da C3 (C3 glomerulopathy)](https://andreaangioi.github.io/glomerulopatia-c3.html): Glomerulopatia da C3 (C3 glomerulopathy): che cos'è, come si studia il complemento, i farmaci autorizzati in Europa (iptacopan, pegcetacoplan). Pagina di Andrea Angioi, nefrologo all'ARNAS G. Brotzu di Cagliari.
+
 ## Roles
 - Nephrologist (Consultant), ARNAS G. Brotzu, Cagliari, since 2017
 - Section Editor, Glomerulonephritis and Immunologic Disorders, Renal Failure (Taylor & Francis), since 2020; Senior Associate Editor since 2025
