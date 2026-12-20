@@ -47,7 +47,7 @@ legend{font-weight:700;font-size:13px;letter-spacing:.04em;text-transform:upperc
 .f.wide{flex-basis:100%}
 label,.lab{font-size:13px;font-weight:600}
 .hint{font-size:12px;color:var(--muted);font-weight:400}
-input[type=number],input[type=date],select{font:15px var(--font-body);color:var(--ink);background:var(--paper);border:1px solid var(--line);border-radius:var(--r2);padding:7px 9px;width:100%}
+input[type=text],select{font:15px var(--font-body);color:var(--ink);background:var(--paper);border:1px solid var(--line);border-radius:var(--r2);padding:7px 9px;width:100%}
 input[type=number]{font-family:var(--font-num)}
 .unit{display:flex;gap:6px}.unit input{flex:1}.unit select{width:auto;flex:0 0 auto}
 .checks{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:6px 16px}
@@ -103,11 +103,12 @@ html[data-skin="pa"] fieldset{background:#fff;border-left:4px solid var(--accent
 html[data-skin="pa"] .verdict .code{font-weight:700}
 header .by{margin-top:10px;font-size:14px}
 header .by a{color:#fff;font-weight:600}
+input[aria-invalid=true]{border-color:#b00020;background:#fff5f5}
 </style>
 </head>
 <body>
 <header>
-  <span class="proto">Versione 0.2 · strumento personale in collaudo · non è un servizio di ARES, ASL o Ministero</span>
+  <span class="proto">Versione 0.2.3 · strumento personale in collaudo · non è un servizio di ARES, ASL o Ministero</span>
   <h1>Quando inviare al nefrologo</h1>
   <p>Per il medico di medicina generale: inserisci gli esami, ottieni il criterio che si applica (KDIGO 2024 e PPDTA italiano della malattia renale cronica), la classe di priorità e il testo per l'impegnativa. I dati restano nel tuo browser.</p>
   <p class="by">Di <a href="./">Andrea Angioi, MD, FASN</a> · nefrologo, ARNAS G. Brotzu, Cagliari</p>
@@ -137,7 +138,7 @@ header .by a{color:#fff;font-weight:600}
     <fieldset>
       <legend>Paziente</legend>
       <div class="row">
-        <div class="f"><label for="age">Età (anni)</label><input type="number" id="age" min="18" max="110" step="1"></div>
+        <div class="f"><label for="age">Età (anni)</label><input type="text" inputmode="numeric" autocomplete="off" id="age"></div>
         <div class="f"><label for="sex">Sesso</label><select id="sex"><option value="M">Maschio</option><option value="F">Femmina</option></select></div>
         <div class="f wide"><label class="chk"><input type="checkbox" id="followed"> Già seguito da un nefrologo</label></div>
       </div>
@@ -147,12 +148,12 @@ header .by a{color:#fff;font-weight:600}
       <legend>Funzione renale</legend>
       <div class="row">
         <div class="f"><label for="scrNow">Creatinina attuale</label>
-          <div class="unit"><input type="number" id="scrNow" step="0.01" min="0"><select id="scrUnit" aria-label="Unità della creatinina"><option value="mgdl">mg/dL</option><option value="umol">µmol/L</option></select></div></div>
-        <div class="f"><label for="dateNow">Data del prelievo</label><input type="date" id="dateNow"></div>
+          <div class="unit"><input type="text" inputmode="decimal" autocomplete="off" id="scrNow"><select id="scrUnit" aria-label="Unità della creatinina"><option value="mgdl">mg/dL</option><option value="umol">µmol/L</option></select></div></div>
       </div>
       <div class="row" style="margin-top:10px">
-        <div class="f"><label for="scrPrev">Creatinina precedente <span class="hint">idealmente ≥3 mesi prima</span></label><input type="number" id="scrPrev" step="0.01" min="0"></div>
-        <div class="f"><label for="datePrev">Data del prelievo</label><input type="date" id="datePrev"></div>
+        <div class="f"><label for="scrPrev">Creatinina precedente <span class="hint">idealmente di almeno 3 mesi fa</span></label><input type="text" inputmode="decimal" autocomplete="off" id="scrPrev"></div>
+        <div class="f"><label for="prevN">Quanto tempo prima</label>
+          <div class="unit"><input type="text" inputmode="numeric" autocomplete="off" id="prevN"><select id="prevUnit" aria-label="Unità di tempo"><option value="giorni">giorni</option><option value="mesi" selected>mesi</option><option value="anni">anni</option></select></div></div>
       </div>
       <div class="checks" style="margin-top:10px">
         <label class="chk"><input type="checkbox" id="hemoTherapy"> Avviati ACE-inibitore/sartano, SGLT2-inibitore o finerenone tra i due prelievi</label>
@@ -165,8 +166,8 @@ header .by a{color:#fff;font-weight:600}
       <legend>Urine</legend>
       <div class="row">
         <div class="f"><label for="acr">ACR, rapporto albumina/creatinina</label>
-          <div class="unit"><input type="number" id="acr" step="1" min="0"><select id="acrUnit" aria-label="Unità dell'ACR"><option value="mgg">mg/g</option><option value="mgmmol">mg/mmol</option></select></div></div>
-        <div class="f"><label for="acrPrev">ACR precedente <span class="hint">facoltativo</span></label><input type="number" id="acrPrev" step="1" min="0"></div>
+          <div class="unit"><input type="text" inputmode="decimal" autocomplete="off" id="acr"><select id="acrUnit" aria-label="Unità dell'ACR"><option value="mgg">mg/g</option><option value="mgmmol">mg/mmol</option></select></div></div>
+        <div class="f"><label for="acrPrev">ACR precedente <span class="hint">facoltativo</span></label><input type="text" inputmode="decimal" autocomplete="off" id="acrPrev"></div>
         <div class="f"><label for="haem">Ematuria</label>
           <select id="haem"><option value="none">Assente</option><option value="stick">Presente allo stick o &lt;20 GR/campo</option><option value="rbc20">&gt;20 GR/campo, persistente e non spiegata</option><option value="casts">Cilindri eritrocitari</option></select></div>
       </div>
@@ -179,8 +180,8 @@ header .by a{color:#fff;font-weight:600}
     <fieldset>
       <legend>Altri elementi</legend>
       <div class="row">
-        <div class="f"><label for="k">Potassio (mmol/L)</label><input type="number" id="k" step="0.1" min="0"></div>
-        <div class="f"><label for="nAntiHtn">Antipertensivi assunti (n.)</label><input type="number" id="nAntiHtn" step="1" min="0" max="10"></div>
+        <div class="f"><label for="k">Potassio (mmol/L)</label><input type="text" inputmode="decimal" autocomplete="off" id="k"></div>
+        <div class="f"><label for="nAntiHtn">Antipertensivi assunti (n.)</label><input type="text" inputmode="numeric" autocomplete="off" id="nAntiHtn"></div>
       </div>
       <div class="checks" style="margin-top:10px">
         <label class="chk"><input type="checkbox" id="bpUncontrolled"> Pressione non a target</label>
@@ -210,7 +211,7 @@ header .by a{color:#fff;font-weight:600}
 
 <script id="rules" type="application/json">{
   "name": "Quando inviare al nefrologo — regole deterministiche",
-  "version": "0.2.0",
+  "version": "0.2.3",
   "date": "2026-12-20",
   "status": "in collaudo; l'abbinamento criterio → classe di priorità è una proposta dell'autore",
   "author": "Andrea Angioi, MD, FASN — nefrologo, ARNAS G. Brotzu, Cagliari",
@@ -573,7 +574,12 @@ header .by a{color:#fff;font-weight:600}
   }
   function toMgDl(v, unit) { return v == null ? null : (unit === 'umol' ? v / 88.4 : v); }
   function toMgG(v, unit) { return v == null ? null : (unit === 'mgmmol' ? v * 8.84 : v); }
-  function daysBetween(a, b) { return (b - a) / 86400000; }
+  function span(d) {
+    if (d == null) return '';
+    if (d < 60) { var g = Math.round(d); return g + (g === 1 ? ' giorno' : ' giorni'); }
+    if (d < 730) { var m = Math.round(d / 30.44); return m + ' mesi'; }
+    var a = Math.round(d / 365.25 * 10) / 10; return String(a).replace('.', ',') + ' anni';
+  }
 
   var ORDER = ['PS', 'U', 'B', 'D', 'P'];
 
@@ -584,19 +590,35 @@ header .by a{color:#fff;font-weight:600}
     var hits = [], notes = [], missing = [];
     function hit(id, detail) { var r = byId[id]; hits.push({ id: id, cls: r.class, label: r.label, cite: r.cite, detail: detail || r.test }); }
 
+    // ---- Pulizia degli ingressi: ciò che non è un numero finito e plausibile non entra nel calcolo
+    x = (function (src) { var o = {}; for (var key in src) o[key] = src[key]; return o; })(x || {});
+    ['age', 'agePrev', 'scrNow', 'scrPrev', 'acr', 'acrPrev', 'k', 'nAntiHtn', 'intervalDays'].forEach(function (f) {
+      if (typeof x[f] !== 'number' || !isFinite(x[f])) x[f] = null;
+    });
+    if (x.age != null && x.age > 120) { notes.push('Età di ' + fmt(x.age, 0) + ' anni: valore non plausibile, non usato. Controlla il dato.'); x.age = null; x.agePrev = null; }
+    if (x.age != null && x.age < 0) { x.age = null; x.agePrev = null; }
+    [['scrNow', 'attuale'], ['scrPrev', 'precedente']].forEach(function (c) {
+      if (x[c[0]] != null && x[c[0]] <= 0) { notes.push('Creatinina ' + c[1] + ' nulla o negativa: valore non usato. Controlla il dato.'); x[c[0]] = null; }
+    });
+    ['acr', 'acrPrev'].forEach(function (f) {
+      if (x[f] != null && x[f] < 0) { notes.push('ACR negativo: valore non usato. Controlla il dato.'); x[f] = null; if (f === 'acr') x.acrAvailable = false; }
+    });
+    if (x.acr == null) x.acrAvailable = false;
+    if (x.k != null && (x.k <= 0 || x.k > 15)) { notes.push('Potassio di ' + fmt(x.k, 1) + ' mmol/L: valore non plausibile, non usato. Controlla il dato (errore di battitura?).'); x.k = null; }
+    if (x.nAntiHtn == null || x.nAntiHtn < 0) x.nAntiHtn = 0;
+    if (x.intervalDays != null && x.intervalDays < 0) x.intervalDays = null;
+    if (x.age != null && x.intervalDays != null) x.agePrev = x.age - x.intervalDays / 365.25;
+    else if (x.agePrev == null) x.agePrev = x.age;
+
     var female = x.sex === 'F';
     var scrNow = toMgDl(x.scrNow, x.scrUnit), scrPrev = toMgDl(x.scrPrev, x.scrUnit);
+    var prevMinor = scrPrev != null && x.age != null && x.agePrev != null && x.agePrev < 18;
+    if (prevMinor) notes.push('La creatinina precedente risale a quando il paziente aveva meno di 18 anni: l\'eGFR di allora non è calcolabile con CKD-EPI e l\'andamento non è stato valutato. Usa un valore più recente.');
     var eNow = egfrCkdEpi2021(scrNow, x.age, female);
     var ePrev = scrPrev != null && x.agePrev != null ? egfrCkdEpi2021(scrPrev, x.agePrev, female) : null;
-    var dNow = x.dateNow ? new Date(x.dateNow) : null, dPrev = x.datePrev ? new Date(x.datePrev) : null;
-    var interval = dNow && dPrev ? daysBetween(dPrev, dNow) : null;
-    var today = x.today ? new Date(x.today) : new Date();
-    if ((dNow && dNow - today > 86400000) || (dPrev && dPrev - today > 86400000)) notes.push('Una data è nel futuro: controlla le date dei prelievi.');
-    if (interval != null && interval < 0) {
-      notes.push('La data della creatinina precedente è successiva a quella attuale: controlla le date. Andamento e AKI non sono stati valutati.');
-      scrPrev = null; ePrev = null; interval = null;
-    }
-    if (scrPrev != null && interval == null && !(dNow && dPrev)) notes.push('Mancano le date dei prelievi: senza date non si possono valutare cronicità, velocità del calo e AKI.');
+    var interval = x.intervalDays;
+    var noInterval = scrPrev != null && interval == null;
+    if (noInterval) notes.push('Manca il tempo trascorso fra i due prelievi: senza questo dato non si possono valutare cronicità, velocità del calo e AKI.');
     [['attuale', scrNow], ['precedente', scrPrev]].forEach(function (c) {
       if (c[1] == null || c[1] <= 0) return;
       if (c[1] < P.scr_plausible_min_mg_dl) notes.push('Creatinina ' + c[0] + ' molto bassa (' + fmt(c[1], 2) + ' mg/dL): controlla l\'unità di misura (forse il valore era in mg/dL e hai selezionato µmol/L?). Con massa muscolare molto ridotta l\'eGFR da creatinina sovrastima la funzione.');
@@ -631,13 +653,13 @@ header .by a{color:#fff;font-weight:600}
 
     // ---- Andamento
     var decline = null;
-    if (eNow != null && ePrev != null && ePrev > 0) decline = (ePrev - eNow) / ePrev * 100;
+    if (eNow != null && ePrev != null && ePrev > 0 && interval != null) decline = (ePrev - eNow) / ePrev * 100;
     var declineThr = x.hemoTherapy ? P.egfr_decline_pct_after_hemodynamic_therapy : P.egfr_decline_pct;
     var activeSed = x.haem === 'casts' || x.haem === 'rbc20';
     var anyHaem = x.haem && x.haem !== 'none';
 
     // ---- Urgente
-    if (akd) hit('U-AKD', 'creatinina da ' + fmt(scrPrev, 2) + ' a ' + fmt(scrNow, 2) + ' mg/dL in ' + Math.round(interval) + ' giorni (×' + fmt(scrNow / scrPrev, 1) + ')');
+    if (akd) hit('U-AKD', 'creatinina da ' + fmt(scrPrev, 2) + ' a ' + fmt(scrNow, 2) + ' mg/dL in ' + span(interval) + ' (×' + fmt(scrNow / scrPrev, 1) + ')');
     if (x.k != null && x.k >= P.potassium_moderate && x.k < P.potassium_emergency && !x.flagEcgK) hit('U-K', 'K ' + fmt(x.k, 1) + ' mmol/L: ripeti oggi con ECG; se confermato con ECG alterato o paziente sintomatico, Pronto Soccorso');
     if (x.k != null && x.k >= P.potassium_low_emergency && x.k < P.potassium_low_moderate && !x.flagEcgK) hit('U-K', 'K ' + fmt(x.k, 1) + ' mmol/L: ripeti con ECG e magnesio; se sintomi (debolezza, palpitazioni) o ECG alterato, Pronto Soccorso');
     if (acr != null && acr >= P.acr_nephrotic_mg_g && x.oedema) hit('U-NEPH', 'ACR ' + fmt(acr, 0) + ' mg/g con edemi');
@@ -676,7 +698,7 @@ header .by a{color:#fff;font-weight:600}
     // Rapida progressione secondo il PPDTA: >15% in non più di 3 mesi
     if (decline != null && decline > P.ppdta_rapid_decline_pct && interval != null && interval > 7 && interval <= P.ppdta_rapid_decline_max_days
         && !aki && !akd && !x.declineExplained && !x.hemoTherapy && !has(hits, 'D-DECLINE') && !has(hits, 'U-SED')) {
-      hit('D-PPDTA15', 'eGFR da ' + fmt(ePrev, 0) + ' a ' + fmt(eNow, 0) + ' (−' + fmt(decline, 0) + '%) in ' + Math.round(interval) + ' giorni — confermare con un terzo valore');
+      hit('D-PPDTA15', 'eGFR da ' + fmt(ePrev, 0) + ' a ' + fmt(eNow, 0) + ' (−' + fmt(decline, 0) + '%) in ' + span(interval) + ' — confermare con un terzo valore');
     }
     if (k2 != null && k2 * 100 > P.kfre_2y_multidisciplinary_pct && !has(hits, 'B-KFRE40')) hit('D-KFRE10', 'KFRE 2 anni ' + pct(k2));
     if (x.nAntiHtn >= P.antihypertensives_refractory && x.bpUncontrolled) hit('D-HTN', x.nAntiHtn + ' farmaci, pressione non a target');
@@ -694,7 +716,8 @@ header .by a{color:#fff;font-weight:600}
     for (var i = 0; i < ORDER.length; i++) { if (hits.some(function (h) { return h.cls === ORDER[i]; })) { cls = ORDER[i]; break; } }
     hits.sort(function (a, b) { return ORDER.indexOf(a.cls) - ORDER.indexOf(b.cls); });
 
-    if (cls === 'MMG' && (!x.acrAvailable || eNow == null)) cls = 'INC';
+    if (cls === 'MMG' && (!x.acrAvailable || eNow == null || noInterval)) cls = 'INC';
+    if (noInterval) missing.push('tempo trascorso fra i due prelievi');
 
     // ---- Note e dati mancanti
     if (!x.acrAvailable) {
@@ -702,7 +725,7 @@ header .by a{color:#fff;font-weight:600}
       notes.push('Senza ACR la valutazione è incompleta e il KFRE non è calcolabile: richiedi il rapporto albumina/creatinina su urina del primo mattino. Un esame urine con proteine assenti non lo sostituisce.');
     }
     if (eNow != null && (eNow < 10 || eNow >= 60) && acr != null) notes.push('KFRE non calcolato: validato per eGFR 10–59.');
-    if (ePrev == null) notes.push('Inserisci una creatinina precedente (idealmente di ≥3 mesi prima) per valutare cronicità e andamento.');
+    if (ePrev == null && !prevMinor && scrPrev == null) notes.push('Inserisci una creatinina precedente (idealmente di ≥3 mesi prima) per valutare cronicità e andamento.');
     else if (interval != null && interval < P.chronicity_days && !aki) notes.push('I due valori distano meno di 3 mesi: la cronicità non è ancora dimostrata.');
     if (followed && cls !== 'PS') notes.push('Il paziente è già seguito da un nefrologo: per i criteri non urgenti contatta direttamente il centro che lo segue invece di una nuova prima visita.');
     if (x.age >= 80 && (cls === 'P' || cls === 'D')) notes.push('Età ≥80 anni: valuta con il paziente se l\'invio cambia le scelte di cura; in caso di dubbio è preferibile un consulto telefonico con il nefrologo.');
@@ -721,7 +744,7 @@ header .by a{color:#fff;font-weight:600}
   function fmt(v, d) { return v == null ? '—' : v.toLocaleString('it-IT', { minimumFractionDigits: d, maximumFractionDigits: d }); }
   function pct(v) { return v == null ? '—' : (v * 100 < 1 ? '<1%' : fmt(v * 100, 1) + '%'); }
 
-  var api = { evaluate: evaluate, egfrCkdEpi2021: egfrCkdEpi2021, kfre: kfre, gCat: gCat, aCat: aCat, fmt: fmt, pct: pct };
+  var api = { evaluate: evaluate, egfrCkdEpi2021: egfrCkdEpi2021, kfre: kfre, gCat: gCat, aCat: aCat, fmt: fmt, pct: pct, span: span };
   if (typeof module !== 'undefined' && module.exports) module.exports = api; else root.Engine = api;
 })(this);
 </script>
@@ -735,46 +758,43 @@ var $ = function(id){return document.getElementById(id);};
 var nums = ['age','scrNow','scrPrev','acr','acrPrev','k','nAntiHtn'];
 var checks = ['flagAki','flagEcgK','flagOligo','flagOverload','flagUremic','flagRpgn','followed','hemoTherapy','declineExplained','noAcr','oedema','bpUncontrolled','kPersistent','hereditary','stones','unclearCause','complications'];
 var selects = ['sex','scrUnit','acrUnit','haem'];
-var dates = ['dateNow','datePrev'];
+var UNIT = {giorni:1, mesi:30.44, anni:365.25};
 
-function iso(d){return d.toISOString().slice(0,10);}
-function daysAgo(n){var d=new Date();d.setDate(d.getDate()-n);return iso(d);}
 var EX = [
-  {age:68,sex:'M',scrNow:2.6,dateNow:daysAgo(5),scrPrev:2.1,datePrev:daysAgo(190),acr:450,haem:'none',nAntiHtn:2,k:5.0},
-  {age:55,sex:'F',scrNow:0.9,dateNow:daysAgo(3),scrPrev:0.85,datePrev:daysAgo(200),acr:1000,acrPrev:900,haem:'stick',nAntiHtn:1,k:4.4},
-  {age:75,sex:'M',scrNow:1.6,dateNow:daysAgo(4),scrPrev:1.55,datePrev:daysAgo(180),acr:50,haem:'none',nAntiHtn:2,k:4.8},
+  {age:68,sex:'M',scrNow:2.6,scrPrev:2.1,prevN:6,prevUnit:'mesi',acr:450,haem:'none',nAntiHtn:2,k:5.0},
+  {age:55,sex:'F',scrNow:0.9,scrPrev:0.85,prevN:6,prevUnit:'mesi',acr:1000,acrPrev:900,haem:'stick',nAntiHtn:1,k:4.4},
+  {age:75,sex:'M',scrNow:1.6,scrPrev:1.55,prevN:6,prevUnit:'mesi',acr:50,haem:'none',nAntiHtn:2,k:4.8},
   {}
 ];
 function load(ex){
   nums.forEach(function(i){$(i).value = ex[i]!=null?ex[i]:'';});
   checks.forEach(function(i){$(i).checked = !!ex[i];});
   $('sex').value = ex.sex||'M'; $('scrUnit').value='mgdl'; $('acrUnit').value='mgg'; $('haem').value = ex.haem||'none';
-  dates.forEach(function(i){$(i).value = ex[i]||'';});
+  $('prevN').value = ex.prevN!=null?ex.prevN:''; $('prevUnit').value = ex.prevUnit||'mesi';
   run();
 }
-function num(id){var v=$(id).value; if(v==='')return null; v=parseFloat(String(v).replace(',','.')); return isFinite(v)?v:null;}
+function num(id){var el=$(id), v=String(el.value).trim().replace(',','.'); if(v===''){el.removeAttribute('aria-invalid');return null;} var ok=/^-?\d+(\.\d+)?$/.test(v)||/^-?\.\d+$/.test(v); el.setAttribute('aria-invalid',ok?'false':'true'); if(!ok)return null; v=parseFloat(v); return isFinite(v)?v:null;}
 function read(){
   var x={};
   nums.forEach(function(i){x[i]=num(i);});
   checks.forEach(function(i){x[i]=$(i).checked;});
   selects.forEach(function(i){x[i]=$(i).value;});
-  dates.forEach(function(i){x[i]=$(i).value||null;});
+  var pn=num('prevN'); x.prevUnit=$('prevUnit').value; x.intervalDays = pn!=null ? pn*UNIT[x.prevUnit] : null;
   x.acrAvailable = !x.noAcr && x.acr!=null;
   if(x.nAntiHtn==null) x.nAntiHtn=0;
   x.agePrev = x.age;
-  if(x.age!=null && x.dateNow && x.datePrev){ x.agePrev = x.age - (new Date(x.dateNow)-new Date(x.datePrev))/31557600000; }
+  if(x.age!=null && x.intervalDays!=null){ x.agePrev = x.age - x.intervalDays/365.25; }
   return x;
 }
 var F = Engine.fmt, Pc = Engine.pct;
 function esc(s){return String(s).replace(/[&<>"]/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c];});}
-function dIt(s){if(!s)return '';var p=s.split('-');return p[2]+'/'+p[1]+'/'+p[0];}
 
 function referralText(r,x){
   if(r.cls==='MMG'||r.cls==='INC'||r.cls==='PS') return '';
   var parts=[];
   var stage = r.g ? 'MRC '+r.g+(r.a?r.a:'') : 'Malattia renale';
-  var lab = 'eGFR '+F(r.egfr,0)+' mL/min/1,73 m² (CKD-EPI 2021'+(x.dateNow?', '+dIt(x.dateNow):'')+')';
-  if(r.egfrPrev!=null) lab += ', precedente '+F(r.egfrPrev,0)+(x.datePrev?' ('+dIt(x.datePrev)+')':'');
+  var lab = 'eGFR '+F(r.egfr,0)+' mL/min/1,73 m² (CKD-EPI 2021)';
+  if(r.egfrPrev!=null) lab += ', precedente '+F(r.egfrPrev,0)+(r.interval!=null?' ('+Engine.span(r.interval)+' prima)':'');
   if(r.acr!=null) lab += '; ACR '+F(r.acr,0)+' mg/g';
   if(r.kfre2!=null) lab += '; KFRE 2 anni '+Pc(r.kfre2)+', 5 anni '+Pc(r.kfre5);
   parts.push('Prima visita nefrologica. '+stage+'. '+lab+'.');
