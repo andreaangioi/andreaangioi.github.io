@@ -1,8 +1,8 @@
 {
   "name": "Quando inviare al nefrologo — regole deterministiche",
-  "version": "0.3.1",
+  "version": "0.4.0",
   "date": "2026-12-20",
-  "status": "in collaudo; l'abbinamento criterio → classe di priorità è una proposta dell'autore",
+  "status": "in collaudo; dove il documento SIN 2026 assegna una classe di priorità lo strumento usa quella (basis «SIN 2026»), altrove la classe è una scelta dell'autore (basis «autore»)",
   "author": "Andrea Angioi, MD, FASN — nefrologo, ARNAS G. Brotzu, Cagliari",
   "language": "it",
   "primary_source": {
@@ -73,8 +73,6 @@
     "egfr_kidney_failure": 15,
     "egfr_decline_pct": 20,
     "egfr_decline_pct_after_hemodynamic_therapy": 30,
-    "ppdta_rapid_decline_pct": 15,
-    "ppdta_rapid_decline_max_days": 100,
     "acr_sustained_mg_g": 700,
     "acr_with_haematuria_mg_g": 300,
     "acr_nephrotic_mg_g": 2200,
@@ -94,211 +92,535 @@
     "potassium_low_moderate": 3,
     "potassium_plausible_min": 1.5,
     "potassium_plausible_max": 9,
-    "scr_plausible_min_mg_dl": 0.2
+    "scr_plausible_min_mg_dl": 0.2,
+    "rapid_pct": 15,
+    "rapid_max_days": 100,
+    "aki_stage3_ratio": 3,
+    "aki_stage3_scr_mg_dl": 4,
+    "sodium_low_emergency": 125,
+    "sodium_high_emergency": 150,
+    "bicarbonate_emergency": 17,
+    "calcium_emergency_mg_dl": 12.5,
+    "hb_referral_g_dl": 10,
+    "sin_egfr_mL_min": 45,
+    "sin_slope_mL_min_year": 3,
+    "sin_acr_mg_g": 200,
+    "sin_hb_g_dl": 11,
+    "paediatric_pcr_mg_mg": 0.2,
+    "paediatric_pcr_nephrotic_mg_mg": 0.5
   },
   "rules": [
     {
       "id": "PS-AKI",
       "class": "PS",
-      "label": "Possibile danno renale acuto (AKI)",
-      "test": "creatinina aumentata ≥0,3 mg/dL in 48 ore oppure ≥1,5 volte in 7 giorni, oppure segnalata dal medico",
-      "cite": "KDIGO AKI 2012, definizione di AKI"
+      "label": "Danno renale acuto grave o segnalato",
+      "test": "creatinina ×3, oppure ≥4 mg/dL con aumento acuto (KDIGO stadio 3); oppure segnalato dal medico",
+      "cite": "KDIGO AKI 2012 (stadio 3); SIN 2026, Allegato C, emergenza 5",
+      "basis": "autore"
     },
     {
       "id": "PS-K",
       "class": "PS",
-      "label": "Potassio a rischio aritmico",
+      "label": "Potassio a rischio",
       "test": "K ≥6,5 o <2,5 mmol/L, oppure alterazioni ECG",
-      "cite": "UK Kidney Association, iperkaliemia (2023); soglia dell'ipokaliemia: scelta dell'autore"
+      "cite": "UK Kidney Association 2023; SIN 2026, Allegato C, emergenza 3",
+      "basis": "SIN 2026"
+    },
+    {
+      "id": "PS-LYTES",
+      "class": "PS",
+      "label": "Altre alterazioni gravi degli elettroliti",
+      "test": "sodio <125 o >150 mmol/L; bicarbonati <17 mmol/L; calcio >12,5 mg/dL",
+      "cite": "SIN 2026, Allegato C, emergenza 3",
+      "basis": "SIN 2026"
     },
     {
       "id": "PS-FLAG",
       "class": "PS",
       "label": "Segni di allarme",
       "test": "oligoanuria, sovraccarico/edema polmonare, sintomi uremici, sospetta glomerulonefrite rapidamente progressiva",
-      "cite": "Buona pratica clinica; PPDTA MRC 2025 (invio al Pronto Soccorso in caso di urgenze)"
+      "cite": "Buona pratica clinica; PPDTA MRC 2025 (invio al Pronto Soccorso in caso di urgenze); SIN 2026, Allegato C, emergenza 1, 2, 4, 5",
+      "basis": "SIN 2026"
     },
     {
-      "id": "PS-G5NEW",
-      "class": "PS",
+      "id": "U-AKI",
+      "class": "U",
+      "label": "Danno renale acuto senza segni di allarme",
+      "test": "creatinina +0,3 mg/dL in 48 ore o ×1,5 in 7 giorni, sotto lo stadio 3, senza oliguria",
+      "cite": "KDIGO AKI 2012 (definizione); SIN 2026, Allegato C, classe U 2",
+      "basis": "SIN 2026"
+    },
+    {
+      "id": "U-G5NEW",
+      "class": "U",
       "label": "eGFR <15 di nuovo riscontro",
-      "test": "eGFR <15 senza un valore <15 documentato da ≥3 mesi: non si può escludere un danno acuto",
-      "cite": "KDIGO AKI 2012; KDIGO 2024 PP 1.1.3.1 (cronicità: almeno 3 mesi)"
+      "test": "eGFR <15 senza un valore <15 da almeno 3 mesi, paziente non seguito",
+      "cite": "KDIGO 2024 Figura 48; SIN 2026, Allegato C, classe U 4",
+      "basis": "SIN 2026"
     },
     {
       "id": "U-AKD",
       "class": "U",
       "label": "Malattia renale acuta (AKD)",
       "test": "creatinina aumentata di oltre il 50% oppure eGFR ridotto di almeno il 35%, entro 3 mesi, senza i criteri di AKI",
-      "cite": "KDIGO, conferenza di consenso sull'AKD (Lameire et al., Kidney Int 2021;100:516–526)"
+      "cite": "KDIGO, conferenza di consenso sull'AKD (Lameire et al., Kidney Int 2021;100:516–526); classe per analogia con SIN 2026, Allegato C, classe U 2",
+      "basis": "autore"
     },
     {
       "id": "U-K",
       "class": "U",
       "label": "Potassio moderatamente alterato",
-      "test": "K 6,0–6,4 o 2,5–2,9 mmol/L senza alterazioni ECG: ripetere subito con ECG",
-      "cite": "UK Kidney Association, iperkaliemia (2023); soglia dell'ipokaliemia: scelta dell'autore"
-    },
-    {
-      "id": "U-NEPH",
-      "class": "U",
-      "label": "Sindrome nefrosica di nuova insorgenza",
-      "test": "ACR ≥2200 mg/g con edemi o ipoalbuminemia",
-      "cite": "Buona pratica clinica; KDIGO 2021 Glomerular Diseases"
+      "test": "K 6,0–6,4 o 2,5–3,0 mmol/L senza alterazioni ECG",
+      "cite": "UK Kidney Association 2023; SIN 2026, Allegato C, classe U 6",
+      "basis": "SIN 2026"
     },
     {
       "id": "U-G5",
       "class": "U",
       "label": "eGFR <10 cronico non seguito",
       "test": "eGFR <10 già <15 da ≥3 mesi, paziente non seguito",
-      "cite": "KDIGO 2024 Figura 48; classe anticipata per la gravità"
+      "cite": "KDIGO 2024 Figura 48; classe anticipata per la gravità",
+      "basis": "autore"
     },
     {
       "id": "U-SED",
       "class": "U",
       "label": "Sedimento attivo con funzione in peggioramento",
       "test": "cilindri eritrocitari o >20 GR/campo non spiegati e calo eGFR >20%",
-      "cite": "KDIGO 2024 Figura 48; PP 2.1.3"
+      "cite": "KDIGO 2024 Figura 48; PP 2.1.3",
+      "basis": "autore"
+    },
+    {
+      "id": "B-G4",
+      "class": "B",
+      "label": "eGFR <30",
+      "test": "eGFR 15–29 in paziente non seguito dal nefrologo",
+      "cite": "KDIGO 2024 Figura 48; SIN 2026, Allegato C, classe B 2",
+      "basis": "SIN 2026"
+    },
+    {
+      "id": "B-NEPH",
+      "class": "B",
+      "label": "Edemi e proteinuria",
+      "test": "ACR ≥2200 mg/g con edemi o albumina sierica bassa",
+      "cite": "SIN 2026, Allegato C, classe B 1 (edemi e proteinuria >3 g)",
+      "basis": "SIN 2026"
+    },
+    {
+      "id": "B-RAPID",
+      "class": "B",
+      "label": "Rapido peggioramento in malattia renale nota",
+      "test": "creatinina +15% o eGFR −15% in non più di 3 mesi, con malattia renale cronica nota",
+      "cite": "SIN 2026, Allegato C, classe B 5; PPDTA MRC 2025 (definizione di rapida progressione)",
+      "basis": "SIN 2026"
+    },
+    {
+      "id": "B-HTN",
+      "class": "B",
+      "label": "Ipertensione resistente",
+      "test": "≥4 farmaci, pressione non a target",
+      "cite": "KDIGO 2024 Figura 48 (≥4 farmaci); SIN 2026, Allegato C, classe B 3",
+      "basis": "SIN 2026"
     },
     {
       "id": "B-G5",
       "class": "B",
       "label": "eGFR <15 cronico non seguito dal nefrologo",
       "test": "eGFR 10–14, già <15 da ≥3 mesi",
-      "cite": "KDIGO 2024 Figura 48"
+      "cite": "KDIGO 2024 Figura 48",
+      "basis": "autore"
     },
     {
       "id": "B-SED",
       "class": "B",
-      "label": "Ematuria glomerulare",
-      "test": "cilindri eritrocitari, oppure >20 GR/campo persistenti e non spiegati",
-      "cite": "KDIGO 2024 Figura 48"
+      "label": "Cilindri eritrocitari",
+      "test": "cilindri eritrocitari nel sedimento",
+      "cite": "KDIGO 2024 Figura 48",
+      "basis": "autore"
     },
     {
       "id": "B-NEPHRANGE",
       "class": "B",
       "label": "Albuminuria in range nefrosico",
       "test": "ACR ≥2200 mg/g senza edemi",
-      "cite": "KDIGO 2024 Figura 48 (ACR >700 mg/g); classe anticipata per l'entità"
+      "cite": "KDIGO 2024 Figura 48 (ACR >700 mg/g); classe anticipata per l'entità",
+      "basis": "autore"
     },
     {
       "id": "B-KFRE40",
       "class": "B",
       "label": "Rischio a 2 anni di dialisi o trapianto >40%",
       "test": "KFRE 2 anni >40%",
-      "cite": "KDIGO 2024 PP 2.2.3"
+      "cite": "KDIGO 2024 PP 2.2.3",
+      "basis": "autore"
     },
     {
       "id": "D-G4",
       "class": "D",
-      "label": "eGFR <30",
-      "test": "eGFR <30 mL/min/1,73 m²",
-      "cite": "KDIGO 2024 Figura 48; PPDTA MRC 2025 (MRC severa)"
+      "label": "eGFR <30 in paziente già seguito",
+      "test": "eGFR <30, paziente già seguito dal nefrologo",
+      "cite": "KDIGO 2024 Figura 48; PPDTA MRC 2025 (MRC severa)",
+      "basis": "autore"
+    },
+    {
+      "id": "D-HAEM",
+      "class": "D",
+      "label": "Ematuria persistente non spiegata",
+      "test": ">20 GR/campo, persistenti, escluse cause urologiche",
+      "cite": "KDIGO 2024 Figura 48; SIN 2026, Allegato C, classe D 4",
+      "basis": "SIN 2026"
+    },
+    {
+      "id": "D-ANEMIA",
+      "class": "D",
+      "label": "Anemia da malattia renale",
+      "test": "Hb <10 g/dL con eGFR <60",
+      "cite": "KDIGO 2024 Figura 48; SIN 2026, Allegato C, classe D 1",
+      "basis": "SIN 2026"
     },
     {
       "id": "D-ACR700",
       "class": "D",
       "label": "Albuminuria elevata",
       "test": "ACR >700 mg/g sostenuto",
-      "cite": "KDIGO 2024 Figura 48"
+      "cite": "KDIGO 2024 Figura 48; SIN 2026, Allegato C, classe D 5",
+      "basis": "SIN 2026"
     },
     {
       "id": "D-ACRHEM",
       "class": "D",
       "label": "Albuminuria con ematuria",
       "test": "ACR ≥300 mg/g con ematuria",
-      "cite": "KDIGO 2024 Figura 48"
+      "cite": "KDIGO 2024 Figura 48; SIN 2026, Allegato C, classe D 4–5",
+      "basis": "SIN 2026"
     },
     {
       "id": "D-ACRDOUBLE",
       "class": "D",
       "label": "Raddoppio dell'albuminuria",
       "test": "ACR raddoppiato rispetto a un valore precedente ≥300 mg/g",
-      "cite": "KDIGO 2024 Figura 48; PP 2.1.5"
+      "cite": "KDIGO 2024 Figura 48; PP 2.1.5",
+      "basis": "autore"
     },
     {
       "id": "D-DECLINE",
       "class": "D",
       "label": "Calo di eGFR non spiegato",
       "test": "calo >20% (>30% dopo avvio di RASi/SGLT2i/finerenone) fra due valori distanti almeno 3 mesi",
-      "cite": "KDIGO 2024 Figura 48; PP 2.1.3–2.1.4"
-    },
-    {
-      "id": "D-PPDTA15",
-      "class": "D",
-      "label": "Rapida progressione secondo il PPDTA",
-      "test": "perdita di eGFR >15% fra due prelievi distanti non più di 3 mesi, senza causa reversibile",
-      "cite": "PPDTA MRC 2025 (perdita di VFG >15% in 3 mesi)"
+      "cite": "KDIGO 2024 Figura 48; PP 2.1.3–2.1.4",
+      "basis": "autore"
     },
     {
       "id": "D-KFRE10",
       "class": "D",
       "label": "Rischio a 2 anni di dialisi o trapianto >10%",
       "test": "KFRE 2 anni >10%",
-      "cite": "KDIGO 2024 PP 2.2.2"
-    },
-    {
-      "id": "D-HTN",
-      "class": "D",
-      "label": "Ipertensione refrattaria",
-      "test": "pressione non a target con ≥4 antipertensivi",
-      "cite": "KDIGO 2024 Figura 48"
+      "cite": "KDIGO 2024 PP 2.2.2",
+      "basis": "autore"
     },
     {
       "id": "D-K",
       "class": "D",
       "label": "Potassio persistentemente alterato",
       "test": "iper- o ipokaliemia persistente nonostante correzione",
-      "cite": "KDIGO 2024 Figura 48"
+      "cite": "KDIGO 2024 Figura 48",
+      "basis": "autore"
     },
     {
       "id": "P-KFRE5",
       "class": "P",
       "label": "Rischio a 5 anni di dialisi o trapianto sopra soglia",
       "test": "KFRE 5 anni ≥ soglia scelta (5%)",
-      "cite": "KDIGO 2024 PP 2.2.1"
+      "cite": "KDIGO 2024 PP 2.2.1",
+      "basis": "autore"
     },
     {
       "id": "P-HERED",
       "class": "P",
       "label": "Sospetta malattia renale ereditaria",
       "test": "es. rene policistico, familiarità per malattia renale",
-      "cite": "KDIGO 2024 Figura 48"
+      "cite": "KDIGO 2024 Figura 48",
+      "basis": "autore"
     },
     {
       "id": "P-STONES",
       "class": "P",
       "label": "Calcolosi ricorrente o estesa",
       "test": "",
-      "cite": "KDIGO 2024 Figura 48"
+      "cite": "KDIGO 2024 Figura 48; SIN 2026, Allegato C, classe P 6",
+      "basis": "SIN 2026"
     },
     {
       "id": "P-CAUSE",
       "class": "P",
       "label": "Causa della malattia renale non chiara",
       "test": "",
-      "cite": "KDIGO 2024 Figura 48; PPDTA MRC 2025 (approfondimento diagnostico)"
+      "cite": "KDIGO 2024 Figura 48; PPDTA MRC 2025 (approfondimento diagnostico)",
+      "basis": "autore"
     },
     {
       "id": "P-COMPL",
       "class": "P",
       "label": "Complicanze della malattia renale cronica",
       "test": "anemia, acidosi, malattia minerale-ossea, malnutrizione",
-      "cite": "KDIGO 2024 Figura 48"
+      "cite": "KDIGO 2024 Figura 48",
+      "basis": "autore"
     },
     {
       "id": "V-RECHECK",
       "class": "MMG",
       "label": "Variazione da valutare e ricontrollare",
-      "test": "calo di eGFR oltre la variabilità attesa fra due valori distanti meno di 3 mesi, senza criteri di AKI o AKD",
-      "cite": "KDIGO 2024 PP 2.1.3–2.1.4 (va valutato); Figura 48 chiede un calo «sustained» per l'invio; PP 1.1.3.2"
+      "test": "aumento della creatinina oltre il 15% (o calo di eGFR oltre la variabilità attesa) fra due valori distanti meno di 3 mesi, senza AKI, AKD né malattia renale nota",
+      "cite": "KDIGO 2024 PP 2.1.3–2.1.4 (va valutato); Figura 48 chiede un calo «sustained» per l'invio; PP 1.1.3.2",
+      "basis": "autore"
     },
     {
-      "id": "PED-REF",
-      "class": "PED",
-      "label": "Criteri di invio al nefrologo pediatrico",
-      "test": "almeno una delle circostanze del Practice Point 5.1.2",
-      "cite": "KDIGO 2024 PP 5.1.2"
+      "id": "S-EGFR45",
+      "class": "D",
+      "label": "eGFR <45",
+      "test": "eGFR 30–44; classe D al primo riscontro, P se già noto",
+      "cite": "SIN 2026, Allegato A; classe: Allegato C, D 3 e P 5",
+      "basis": "SIN 2026"
+    },
+    {
+      "id": "S-SLOPE",
+      "class": "P",
+      "label": "Perdita di eGFR >3 mL/min l'anno",
+      "test": "perdita di eGFR oltre 3 mL/min/1,73 m² l'anno, fra valori distanti almeno 3 mesi",
+      "cite": "SIN 2026, Allegato A",
+      "basis": "autore"
+    },
+    {
+      "id": "S-ACR200",
+      "class": "D",
+      "label": "ACR >200 mg/g",
+      "test": "ACR 201–700 mg/g",
+      "cite": "SIN 2026, Allegato A; classe: Allegato C, D 5",
+      "basis": "SIN 2026"
+    },
+    {
+      "id": "S-ALB",
+      "class": "P",
+      "label": "Albuminuria",
+      "test": "ACR 30–200 mg/g",
+      "cite": "SIN 2026, Allegato A («albuminuria indipendentemente dal valore di eGFR»); classe: Allegato C, P 4",
+      "basis": "SIN 2026"
+    },
+    {
+      "id": "S-ANEMIA",
+      "class": "D",
+      "label": "Anemia con eGFR ridotto",
+      "test": "Hb 10,0–10,9 g/dL con eGFR <60",
+      "cite": "SIN 2026, Allegato A (Hb <11)",
+      "basis": "autore"
+    },
+    {
+      "id": "S-HAEM",
+      "class": "D",
+      "label": "Ematuria",
+      "test": "ematuria da tipizzare (origine glomerulare)",
+      "cite": "SIN 2026, Allegato A; classe: Allegato C, D 4",
+      "basis": "SIN 2026"
+    },
+    {
+      "id": "S-HTN3",
+      "class": "B",
+      "label": "Ipertensione di difficile controllo",
+      "test": "3 farmaci, pressione non a target",
+      "cite": "SIN 2026, Allegato C, classe B 3",
+      "basis": "SIN 2026"
+    },
+    {
+      "id": "PED-PS-HTN",
+      "class": "PS",
+      "label": "Ipertensione sintomatica",
+      "test": "ipertensione con sintomi",
+      "cite": "SIN 2026, Allegato C, emergenza pediatrica 6 (classe B 1 nella stessa tabella: scelta la più urgente)",
+      "basis": "SIN 2026"
+    },
+    {
+      "id": "PED-PS-EDEMA",
+      "class": "PS",
+      "label": "Edemi con proteinuria o ematuria",
+      "test": "edemi con proteinuria o ematuria",
+      "cite": "SIN 2026, Allegato C, emergenza pediatrica 4",
+      "basis": "SIN 2026"
+    },
+    {
+      "id": "PED-PS-HUS",
+      "class": "PS",
+      "label": "Diarrea emorragica con interessamento renale",
+      "test": "diarrea emorragica con sospetto interessamento renale",
+      "cite": "SIN 2026, Allegato C, emergenza pediatrica 2",
+      "basis": "SIN 2026"
+    },
+    {
+      "id": "PED-PS-MACRO",
+      "class": "PS",
+      "label": "Macroematuria",
+      "test": "macroematuria, esclusa causa urologica",
+      "cite": "SIN 2026, Allegato C, emergenza pediatrica 7",
+      "basis": "SIN 2026"
+    },
+    {
+      "id": "PED-PS-POLY",
+      "class": "PS",
+      "label": "Poliuria e disidratazione",
+      "test": "sospetta tubulopatia sintomatica",
+      "cite": "SIN 2026, Allegato C, emergenza pediatrica 8",
+      "basis": "SIN 2026"
+    },
+    {
+      "id": "PED-PS-UTI",
+      "class": "PS",
+      "label": "Urosepsi o sospetta pielonefrite acuta",
+      "test": "urosepsi o sospetta pielonefrite acuta",
+      "cite": "SIN 2026, Allegato C, emergenza pediatrica 9",
+      "basis": "SIN 2026"
+    },
+    {
+      "id": "PED-U-EGFR",
+      "class": "U",
+      "label": "eGFR <60 (Schwartz)",
+      "test": "eGFR <60 mL/min/1,73 m² con Schwartz al letto",
+      "cite": "SIN 2026, Allegato C, classe U pediatrica 4",
+      "basis": "SIN 2026"
+    },
+    {
+      "id": "PED-U-PROT",
+      "class": "U",
+      "label": "Proteinuria importante di primo riscontro",
+      "test": "proteinuria/creatininuria >0,5 mg/mg senza edemi, ipertensione, insufficienza renale od oligoanuria",
+      "cite": "SIN 2026, Allegato C, classe U pediatrica 2",
+      "basis": "SIN 2026"
+    },
+    {
+      "id": "PED-U-MACRO",
+      "class": "U",
+      "label": "Macroematuria recidivante",
+      "test": "recidiva di macroematuria",
+      "cite": "SIN 2026, Allegato C, classe U pediatrica 3",
+      "basis": "SIN 2026"
+    },
+    {
+      "id": "PED-U-POLY",
+      "class": "U",
+      "label": "Poliuria con ritardo di crescita",
+      "test": "poliuria con ritardo di crescita",
+      "cite": "SIN 2026, Allegato C, classe U pediatrica 1",
+      "basis": "SIN 2026"
+    },
+    {
+      "id": "PED-B-EGFR",
+      "class": "B",
+      "label": "eGFR 60–89 di primo riscontro (Schwartz)",
+      "test": "eGFR 60–89 mL/min/1,73 m² con Schwartz al letto",
+      "cite": "SIN 2026, Allegato C, classe B pediatrica 2",
+      "basis": "SIN 2026"
+    },
+    {
+      "id": "PED-B-SYST",
+      "class": "B",
+      "label": "Proteinuria in malattia sistemica",
+      "test": "proteinuria persistente in malattia sistemica (es. LES)",
+      "cite": "SIN 2026, Allegato C, classe B pediatrica 3",
+      "basis": "SIN 2026"
+    },
+    {
+      "id": "PED-B-DECLINE",
+      "class": "B",
+      "label": "Calo sostenuto dell'eGFR",
+      "test": "qualsiasi calo sostenuto dell'eGFR",
+      "cite": "KDIGO 2024 PP 5.1.2",
+      "basis": "autore"
+    },
+    {
+      "id": "PED-D-PROT",
+      "class": "D",
+      "label": "Proteinuria o albuminuria persistente",
+      "test": "ACR ≥30 mg/g o proteinuria/creatininuria 0,2–0,5 mg/mg, con o senza microematuria",
+      "cite": "KDIGO 2024 PP 5.1.2; SIN 2026, Allegato C, classe D pediatrica 5",
+      "basis": "SIN 2026"
+    },
+    {
+      "id": "PED-D-UTI",
+      "class": "D",
+      "label": "Infezioni urinarie ricorrenti",
+      "test": "infezioni urinarie ricorrenti",
+      "cite": "KDIGO 2024 PP 5.1.2; SIN 2026, Allegato C, classe D pediatrica 4",
+      "basis": "SIN 2026"
+    },
+    {
+      "id": "PED-D-CYSTS",
+      "class": "D",
+      "label": "Cisti renali multiple",
+      "test": "cisti renali multiple di primo riscontro",
+      "cite": "SIN 2026, Allegato C, classe D pediatrica 3",
+      "basis": "SIN 2026"
+    },
+    {
+      "id": "PED-D-STONES",
+      "class": "D",
+      "label": "Urolitiasi asintomatica",
+      "test": "urolitiasi di primo riscontro asintomatica",
+      "cite": "SIN 2026, Allegato C, classe D pediatrica 6",
+      "basis": "SIN 2026"
+    },
+    {
+      "id": "PED-D-CAKUT",
+      "class": "D",
+      "label": "Anomalie del rene e delle vie urinarie",
+      "test": "ostruzione, idroureteronefrosi o reflusso non complicati",
+      "cite": "KDIGO 2024 PP 5.1.2; SIN 2026, Allegato C, classe D pediatrica 2",
+      "basis": "SIN 2026"
+    },
+    {
+      "id": "PED-D-AGEN",
+      "class": "D",
+      "label": "Agenesia renale sotto i 6 mesi",
+      "test": "agenesia renale in bambino sotto i 6 mesi",
+      "cite": "SIN 2026, Allegato C, classe D pediatrica 1",
+      "basis": "SIN 2026"
+    },
+    {
+      "id": "PED-D-CKD",
+      "class": "D",
+      "label": "Malattia renale cronica nota o sospetta",
+      "test": "malattia renale cronica nota o sospetta, anche ereditaria",
+      "cite": "KDIGO 2024 PP 5.1.2",
+      "basis": "autore"
+    },
+    {
+      "id": "PED-D-HTN",
+      "class": "D",
+      "label": "Ipertensione",
+      "test": "ipertensione senza sintomi",
+      "cite": "KDIGO 2024 PP 5.1.2",
+      "basis": "autore"
+    },
+    {
+      "id": "PED-P-US",
+      "class": "P",
+      "label": "Anomalie ecografiche asintomatiche",
+      "test": "anomalie ecografiche renali asintomatiche, escluse sospette neoplasie",
+      "cite": "SIN 2026, Allegato C, classe P pediatrica 1",
+      "basis": "SIN 2026"
+    },
+    {
+      "id": "PED-P-ENUR",
+      "class": "P",
+      "label": "Enuresi oltre i 5 anni",
+      "test": "enuresi in bambino oltre i 5 anni",
+      "cite": "SIN 2026, Allegato C, classe P pediatrica 2",
+      "basis": "SIN 2026"
+    },
+    {
+      "id": "PED-P-HAEM",
+      "class": "P",
+      "label": "Microematuria isolata persistente",
+      "test": "microematuria isolata, persistente",
+      "cite": "KDIGO 2024 PP 5.1.2; SIN 2026, Allegato C, classe P pediatrica",
+      "basis": "SIN 2026"
     }
   ],
   "exams_for_referral": {
@@ -351,5 +673,15 @@
       "A2": "4 o più",
       "A3": "4 o più"
     }
-  }
+  },
+  "secondary_sources": [
+    {
+      "citation": "Cimino S, Ambrosini A, Bellizzi V, De Nicola L, et al. Tempistica e Durata delle Visite Nefrologiche in Italia. G Ital Nefrol 2026;43(1). doi:10.69097/43-01-2026-02",
+      "used_for": "Allegato A (criteri minimi di invio) e Allegato C (proposta SIN ad AGENAS di indicazioni cliniche per classe di priorità della prima visita nefrologica, codice 89.7B.5, adulti e pediatria)"
+    },
+    {
+      "citation": "Schwartz GJ, Muñoz A, Schneider MF, et al. New equations to estimate GFR in children with CKD. J Am Soc Nephrol 2009;20:629–637. doi:10.1681/ASN.2008030287",
+      "used_for": "eGFR pediatrico con Schwartz al letto: 0,413 × statura (cm) / creatinina (mg/dL)"
+    }
+  ]
 }
