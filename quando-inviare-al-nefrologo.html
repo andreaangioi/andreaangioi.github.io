@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Quando inviare al nefrologo — strumento per il medico di medicina generale</title>
-<meta name="description" content="Supporto decisionale per medici di medicina generale: criteri KDIGO 2024 e PPDTA italiano della malattia renale cronica per l'invio al nefrologo, con eGFR, KFRE, classe di priorità e testo per l'impegnativa. Nessun dato salvato.">
+<meta name="description" content="Supporto decisionale per medici di medicina generale: criteri KDIGO 2024 e PPDTA italiano della malattia renale cronica per l'invio al nefrologo, con eGFR, KFRE, classe di priorità e testo per l'impegnativa. I dati clinici restano nel browser.">
 <meta name="author" content="Andrea Angioi">
 <meta name="robots" content="noindex, nofollow">
 <link rel="canonical" href="https://andreaangioi.github.io/quando-inviare-al-nefrologo.html">
@@ -253,7 +253,7 @@ input[aria-invalid=true]{border-color:#b00020;background:#fff5f5}
   <p><strong>SIN 2026</strong>: Cimino S, Ambrosini A, Bellizzi V, De Nicola L, et al. «Tempistica e Durata delle Visite Nefrologiche in Italia», documento di indirizzo, G Ital Nefrol 2026;43(1), <a href="https://doi.org/10.69097/43-01-2026-02">doi:10.69097/43-01-2026-02</a>. L'Allegato A dà i criteri minimi di invio (eGFR &lt;45 o perdita &gt;3 mL/min l'anno, ACR &gt;200 mg/g, Hb &lt;11 con eGFR ridotto, ematuria glomerulare o albuminuria), che qui compaiono come livello separato e non cambiano l'esito KDIGO. L'Allegato C è una <strong>proposta della SIN ad AGENAS</strong> di indicazioni cliniche per classe di priorità della prima visita nefrologica (codice 89.7B.5), per adulti e bambini; nel documento le modifiche al Manuale RAO sono in rosso, e il testo vigente del Manuale non è stato confrontato. Il documento contiene due incongruenze: la classe P vale 120 giorni nella tabella clinica e «90 giorni o oltre» nella tabella riassuntiva (qui 120, come il Piano nazionale liste d'attesa); l'ipertensione sintomatica del bambino compare sia fra le emergenze sia in classe B (qui emergenza). Le note «**» e «***» del documento non sono spiegate.</p>
   <p>eGFR nei minori di 18 anni: equazione di Schwartz al letto, 0,413 × statura (cm) / creatinina (mg/dL) (Schwartz, J Am Soc Nephrol 2009;20:629–637), validata fra 1 e 16 anni con creatinina enzimatica.</p>
   <p>Le classi di priorità U, B, D e P e i loro tempi (72 ore, 10 giorni, 30 giorni per le visite, 120 giorni) sono quelle del Piano nazionale di governo delle liste di attesa. <strong>Dove il documento SIN 2026 assegna una classe, lo strumento usa quella; altrove la classe è una scelta dell'autore</strong>, indicata accanto a ogni criterio. Né KDIGO né il PPDTA indicano tempi di invio. Regole leggibili da macchina: <a href="quando-inviare-al-nefrologo.rules.json">rules.json</a>.</p>
-  <p>Nessun dato viene inviato o salvato: i calcoli avvengono nel browser. Strumento personale di <a href="./">Andrea Angioi</a>, nefrologo; non approvato da enti o società scientifiche. Segnalazioni di errori: <a href="mailto:andrea.angioi@aob.it">andrea.angioi@aob.it</a>. Ultimo aggiornamento: 20 dicembre 2026.</p>
+  <p>I dati inseriti restano nel browser: non vengono inviati né salvati. La pagina conta soltanto quante volte viene aperta, senza cookie, tramite il servizio esterno Abacus, che per rispondere riceve l'indirizzo IP di chi si collega. Strumento personale di <a href="./">Andrea Angioi</a>, nefrologo; non approvato da enti o società scientifiche. Segnalazioni di errori: <a href="mailto:andrea.angioi@aob.it">andrea.angioi@aob.it</a>. Ultimo aggiornamento: 20 dicembre 2026.</p>
 </footer>
 
 <script id="rules" type="application/json">{
@@ -1354,6 +1354,16 @@ document.querySelectorAll('[data-ex]').forEach(function(b){b.addEventListener('c
 $('f').addEventListener('input',run); $('f').addEventListener('change',run);
 $('f').addEventListener('submit',function(e){e.preventDefault();});
 load(EX[0]);
+})();
+</script>
+<script>
+/* Contatore delle aperture: nessun cookie, nessun dato clinico. Con #prova in fondo all'indirizzo la visita non si conta. */
+(function(){
+  if(location.hostname!=='andreaangioi.github.io'||location.hash==='#prova')return;
+  var base='https://abacus.jasoncameron.dev/hit/andreaangioi-github-io/invio-nefrologo';
+  ['','-'+new Date().toISOString().slice(0,7)].forEach(function(k){
+    try{fetch(base+k,{cache:'no-store',credentials:'omit',referrerPolicy:'no-referrer',keepalive:true}).catch(function(){});}catch(e){}
+  });
 })();
 </script>
 </body>
