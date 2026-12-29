@@ -2,7 +2,7 @@
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
   <url>
     <loc>https://andreaangioi.github.io/</loc>
-    <lastmod>2026-12-20</lastmod>
+    <lastmod>2026-12-29</lastmod>
   </url>
   <url>
     <loc>https://andreaangioi.github.io/monoclonal-gammopathy-of-renal-significance.html</loc>
@@ -11,6 +11,10 @@
   <url>
     <loc>https://andreaangioi.github.io/c3-glomerulopathy.html</loc>
     <lastmod>2026-12-20</lastmod>
+  </url>
+  <url>
+    <loc>https://andreaangioi.github.io/quando-inviare-al-nefrologo.html</loc>
+    <lastmod>2026-12-29</lastmod>
   </url>
   <url>
     <loc>https://andreaangioi.github.io/rene-policistico.html</loc>
@@ -30,6 +34,6 @@
   </url>
   <url>
     <loc>https://andreaangioi.github.io/llms.txt</loc>
-    <lastmod>2026-12-20</lastmod>
+    <lastmod>2026-12-29</lastmod>
   </url>
 </urlset>
