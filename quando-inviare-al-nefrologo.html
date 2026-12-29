@@ -14,10 +14,10 @@
 <meta property="og:locale" content="it_IT">
 <meta property="og:title" content="Quando inviare al nefrologo">
 <meta property="og:description" content="Per il medico di medicina generale: criteri di invio al nefrologo (KDIGO 2024, PPDTA MRC 2025), classe di priorità e testo per l'impegnativa.">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Titillium+Web:wght@400;600;700&display=swap" rel="stylesheet">
 <style>
+@font-face{font-family:'Titillium Web';font-weight:400;font-display:swap;src:url(fonts/titillium-web-400.woff2) format('woff2')}
+@font-face{font-family:'Titillium Web';font-weight:600;font-display:swap;src:url(fonts/titillium-web-600.woff2) format('woff2')}
+@font-face{font-family:'Titillium Web';font-weight:700;font-display:swap;src:url(fonts/titillium-web-700.woff2) format('woff2')}
 /* Layout: modulo a sinistra, esito fisso a destra; una colonna sotto 900px */
 :root{
   --ink:#13232b; --muted:#566872; --paper:#f4f7f7; --card:#ffffff; --line:#d5dfe1; --accent:#0d5f66;
@@ -107,11 +107,12 @@ html[data-skin="pa"] .verdict .code{font-weight:700}
 header .by{margin-top:10px;font-size:14px}
 header .by a{color:#fff;font-weight:600}
 input[aria-invalid=true]{border-color:#b00020;background:#fff5f5}
+.panel.unread{border:2px solid #b00020;background:#fff5f5}
 </style>
 </head>
 <body>
 <header>
-  <span class="proto">Versione 0.4 · strumento personale · non è un servizio di ARES, ASL o Ministero</span>
+  <span class="proto">Versione 0.4.1 · strumento personale · non è un servizio di ARES, ASL o Ministero</span>
   <h1>Quando inviare al nefrologo</h1>
   <p>Per il medico di medicina generale: inserisci gli esami, ottieni il criterio che si applica (KDIGO 2024, PPDTA italiano della malattia renale cronica e documento SIN 2026 sulle prime visite), la classe di priorità e il testo per l'impegnativa. I dati restano nel tuo browser.</p>
   <p class="by">Di <a href="./">Andrea Angioi, MD, FASN</a> · nefrologo, ARNAS G. Brotzu, Cagliari</p>
@@ -143,7 +144,7 @@ input[aria-invalid=true]{border-color:#b00020;background:#fff5f5}
       <legend>Paziente</legend>
       <div class="row">
         <div class="f"><label for="age">Età (anni)</label><input type="text" inputmode="numeric" autocomplete="off" id="age"></div>
-        <div class="f"><label for="sex">Sesso</label><select id="sex"><option value="M">Maschio</option><option value="F">Femmina</option></select></div>
+        <div class="f"><label for="sex">Sesso</label><select id="sex"><option value="">Scegli</option><option value="M">Maschio</option><option value="F">Femmina</option></select></div>
         <div class="f wide"><label class="chk"><input type="checkbox" id="followed"> Già seguito da un nefrologo</label>
           <label class="chk"><input type="checkbox" id="knownCkd"> Malattia renale cronica già nota</label></div>
       </div>
@@ -253,13 +254,13 @@ input[aria-invalid=true]{border-color:#b00020;background:#fff5f5}
   <p><strong>SIN 2026</strong>: Cimino S, Ambrosini A, Bellizzi V, De Nicola L, et al. «Tempistica e Durata delle Visite Nefrologiche in Italia», documento di indirizzo, G Ital Nefrol 2026;43(1), <a href="https://doi.org/10.69097/43-01-2026-02">doi:10.69097/43-01-2026-02</a>. L'Allegato A dà i criteri minimi di invio (eGFR &lt;45 o perdita &gt;3 mL/min l'anno, ACR &gt;200 mg/g, Hb &lt;11 con eGFR ridotto, ematuria glomerulare o albuminuria), che qui compaiono come livello separato e non cambiano l'esito KDIGO. L'Allegato C è una <strong>proposta della SIN ad AGENAS</strong> di indicazioni cliniche per classe di priorità della prima visita nefrologica (codice 89.7B.5), per adulti e bambini; nel documento le modifiche al Manuale RAO sono in rosso, e il testo vigente del Manuale non è stato confrontato. Il documento contiene due incongruenze: la classe P vale 120 giorni nella tabella clinica e «90 giorni o oltre» nella tabella riassuntiva (qui 120, come il Piano nazionale liste d'attesa); l'ipertensione sintomatica del bambino compare sia fra le emergenze sia in classe B (qui emergenza). Le note «**» e «***» del documento non sono spiegate.</p>
   <p>eGFR nei minori di 18 anni: equazione di Schwartz al letto, 0,413 × statura (cm) / creatinina (mg/dL) (Schwartz, J Am Soc Nephrol 2009;20:629–637), validata fra 1 e 16 anni con creatinina enzimatica.</p>
   <p>Le classi di priorità U, B, D e P e i loro tempi (72 ore, 10 giorni, 30 giorni per le visite, 120 giorni) sono quelle del Piano nazionale di governo delle liste di attesa. <strong>Dove il documento SIN 2026 assegna una classe, lo strumento usa quella; altrove la classe è una scelta dell'autore</strong>, indicata accanto a ogni criterio. Né KDIGO né il PPDTA indicano tempi di invio. Regole leggibili da macchina: <a href="quando-inviare-al-nefrologo.rules.json">rules.json</a>.</p>
-  <p>I dati inseriti restano nel browser: non vengono inviati né salvati. La pagina conta soltanto quante volte viene aperta, senza cookie, tramite il servizio esterno Abacus, che per rispondere riceve l'indirizzo IP di chi si collega. Strumento personale di <a href="./">Andrea Angioi</a>, nefrologo; non approvato da enti o società scientifiche. Segnalazioni di errori: <a href="mailto:andrea.angioi@aob.it">andrea.angioi@aob.it</a>. Ultimo aggiornamento: 20 dicembre 2026.</p>
+  <p>I dati inseriti restano nel browser: non vengono inviati né salvati. La pagina conta soltanto quante volte viene aperta, senza cookie, tramite il servizio esterno Abacus, che per rispondere riceve l'indirizzo IP di chi si collega. Strumento personale di <a href="./">Andrea Angioi</a>, nefrologo; non approvato da enti o società scientifiche. Segnalazioni di errori: <a href="mailto:andrea.angioi@aob.it">andrea.angioi@aob.it</a>. Ultimo aggiornamento: 29 dicembre 2026.</p>
 </footer>
 
 <script id="rules" type="application/json">{
   "name": "Quando inviare al nefrologo — regole deterministiche",
-  "version": "0.4.0",
-  "date": "2026-12-20",
+  "version": "0.4.1",
+  "date": "2026-12-29",
   "status": "strumento personale, non approvato da enti o società scientifiche; dove il documento SIN 2026 assegna una classe di priorità lo strumento usa quella (basis «SIN 2026»), altrove la classe è una scelta dell'autore (basis «autore»)",
   "author": "Andrea Angioi, MD, FASN — nefrologo, ARNAS G. Brotzu, Cagliari",
   "language": "it",
@@ -995,7 +996,7 @@ input[aria-invalid=true]{border-color:#b00020;background:#fff5f5}
   function evaluate(x, RULES) {
     var P = RULES.parameters;
     var byId = {}; RULES.rules.forEach(function (r) { byId[r.id] = r; });
-    var hits = [], sinHits = [], notes = [], missing = [];
+    var hits = [], sinHits = [], notes = [], missing = [], discarded = 0;
     function mk(id, detail, cls) { var r = byId[id]; return { id: id, cls: cls || r.class, label: r.label, cite: r.cite, basis: r.basis, detail: detail || r.test }; }
     function hit(id, detail, cls) { hits.push(mk(id, detail, cls)); }
     function sin(id, detail, cls) { sinHits.push(mk(id, detail, cls)); }
@@ -1019,6 +1020,7 @@ input[aria-invalid=true]{border-color:#b00020;background:#fff5f5}
      ['ca', 3, 25, 'Calcio', 'mg/dL'], ['height', 30, 230, 'Statura', 'cm'], ['pcr', 0, 50, 'Proteinuria/creatininuria', 'mg/mg']].forEach(function (c) {
       if (x[c[0]] != null && (x[c[0]] < c[1] || x[c[0]] > c[2])) { notes.push(c[3] + ' di ' + fmt(x[c[0]], 1) + ' ' + c[4] + ': valore non plausibile, non usato. Controlla il dato (unità di misura?).'); x[c[0]] = null; }
     });
+    discarded = notes.length;
     if (x.nAntiHtn == null || x.nAntiHtn < 0) x.nAntiHtn = 0;
     if (x.intervalDays != null && x.intervalDays < 0) x.intervalDays = null;
     if (x.age != null && x.intervalDays != null) x.agePrev = x.age - x.intervalDays / 365.25;
@@ -1029,8 +1031,9 @@ input[aria-invalid=true]{border-color:#b00020;background:#fff5f5}
     var scrNow = toMgDl(x.scrNow, x.scrUnit), scrPrev = toMgDl(x.scrPrev, x.scrUnit);
     var prevMinor = !paed && scrPrev != null && x.age != null && x.agePrev != null && x.agePrev < 18;
     if (prevMinor) notes.push('La creatinina precedente risale a quando il paziente aveva meno di 18 anni: l\'eGFR di allora non è calcolabile con CKD-EPI e l\'andamento non è stato valutato. Usa un valore più recente.');
-    var eNow = egfrCkdEpi2021(scrNow, x.age, female);
-    var ePrev = scrPrev != null && x.agePrev != null ? egfrCkdEpi2021(scrPrev, x.agePrev, female) : null;
+    var sexOk = x.sex === 'M' || x.sex === 'F';
+    var eNow = sexOk ? egfrCkdEpi2021(scrNow, x.age, female) : null;
+    var ePrev = sexOk && scrPrev != null && x.agePrev != null ? egfrCkdEpi2021(scrPrev, x.agePrev, female) : null;
     var interval = x.intervalDays;
     var noInterval = scrPrev != null && interval == null;
     if (noInterval) notes.push('Manca il tempo trascorso fra i due prelievi: senza questo dato non si possono valutare cronicità, velocità del calo e AKI.');
@@ -1041,7 +1044,7 @@ input[aria-invalid=true]{border-color:#b00020;background:#fff5f5}
     var acr = x.acrAvailable ? toMgG(x.acr, x.acrUnit) : null;
     var acrPrev = x.acrAvailable ? toMgG(x.acrPrev, x.acrUnit) : null;
 
-    if (eNow == null && !paed) missing.push('età e creatinina attuale');
+    if (!paed) { if (x.age == null) missing.push('età'); if (!sexOk) missing.push('sesso'); if (scrNow == null) missing.push('creatinina attuale'); }
     if (scrNow != null && scrNow > P.scr_plausible_max_mg_dl) notes.push('Creatinina di ' + fmt(scrNow, 1) + ' mg/dL: valore eccezionale. Controlla l\'unità di misura (forse è in µmol/L?). Se il valore è reale, il paziente va al Pronto Soccorso.');
 
     // ---- Andamento
@@ -1209,7 +1212,8 @@ input[aria-invalid=true]{border-color:#b00020;background:#fff5f5}
     hits.sort(function (a, b) { return rank(a.cls) - rank(b.cls); });
     sinHits.sort(function (a, b) { return rank(a.cls) - rank(b.cls); });
     var cls = topClass(hits) || (paed ? 'PED' : 'MMG');
-    if (!paed && cls === 'MMG' && (!x.acrAvailable || eNow == null || noInterval)) cls = 'INC';
+    if (!paed && cls === 'MMG' && (!x.acrAvailable || eNow == null || noInterval || discarded)) cls = 'INC';
+    if (paed && cls === 'PED' && discarded) cls = 'INC';
     if (noInterval) missing.push('tempo trascorso fra i due prelievi');
     var sinCls = topClass(sinHits);
 
@@ -1265,13 +1269,24 @@ var EX = [
 function load(ex){
   nums.forEach(function(i){$(i).value = ex[i]!=null?ex[i]:'';});
   checks.forEach(function(i){$(i).checked = !!ex[i];});
-  $('sex').value = ex.sex||'M'; $('scrUnit').value='mgdl'; $('acrUnit').value='mgg'; $('haem').value = ex.haem||'none';
+  $('sex').value = ex.sex||''; $('scrUnit').value='mgdl'; $('acrUnit').value='mgg'; $('haem').value = ex.haem||'none';
   $('prevN').value = ex.prevN!=null?ex.prevN:''; $('prevUnit').value = ex.prevUnit||'mesi';
   run();
 }
-function num(id){var el=$(id), v=String(el.value).trim().replace(',','.'); if(v===''){el.removeAttribute('aria-invalid');return null;} var ok=/^-?\d+(\.\d+)?$/.test(v)||/^-?\.\d+$/.test(v); el.setAttribute('aria-invalid',ok?'false':'true'); if(!ok)return null; v=parseFloat(v); return isFinite(v)?v:null;}
+var unread=[];
+/* Un valore scritto in modo non riconosciuto o ambiguo non si ignora in silenzio: finisce in «unread» e blocca l'esito rassicurante. */
+function num(id){
+  var el=$(id), raw=String(el.value).trim(), v=raw.replace(',','.');
+  if(v===''){el.removeAttribute('aria-invalid');return null;}
+  var ok=/^-?\d+(\.\d+)?$/.test(v)||/^-?\.\d+$/.test(v), why='scrivi solo il numero, senza simboli né lettere';
+  var big=id==='acr'||id==='acrPrev'||((id==='scrNow'||id==='scrPrev')&&$('scrUnit').value==='umol');
+  if(big&&/^[1-9]\d{0,2}([.,]\d{3})+([.,]\d+)?$/.test(raw)){ok=false;why='scrivilo senza separatore delle migliaia (es. 1200)';}
+  el.setAttribute('aria-invalid',ok?'false':'true');
+  if(!ok){var l=document.querySelector('label[for="'+id+'"]');unread.push({name:l.firstChild.textContent.trim(),raw:raw,why:why});return null;}
+  v=parseFloat(v); return isFinite(v)?v:null;
+}
 function read(){
-  var x={};
+  var x={}; unread=[];
   nums.forEach(function(i){x[i]=num(i);});
   checks.forEach(function(i){x[i]=$(i).checked;});
   selects.forEach(function(i){x[i]=$(i).value;});
@@ -1316,13 +1331,16 @@ function exams(r){
 function run(){
   var x=read(); var r=Engine.evaluate(x,RULES);
   $('pedBox').hidden = !r.paed;
+  if(unread.length && (r.cls==='MMG'||r.cls==='PED')) r.cls='INC';
   var c=r.cls, meta=CL[c];
+  if(c==='INC') meta={label:meta.label, time:unread.length?'correggi i valori non letti':r.missing.length?'manca: '+r.missing.join(', '):'controlla i valori segnalati sotto'};
   var sinMore = !!r.sin.cls && Engine.rank(r.sin.cls) < Engine.rank(c);
   if(c==='PED' && r.paedNone) meta={label:'Età pediatrica', time:'nessuna circostanza di invio fra i dati inseriti: controlla l\'elenco «Sotto i 18 anni»'};
   var calc = r.paed ? (r.egfrPed!=null ? 'eGFR Schwartz al letto: '+F(r.egfrPed,0)+' mL/min/1,73 m²' : '') : r.egfr!=null ? 'eGFR CKD-EPI 2021: attuale '+F(r.egfr,0)+(r.egfrPrev!=null?' · precedente '+F(r.egfrPrev,0):'')+' mL/min/1,73 m²'+(r.decline!=null?' · variazione '+(r.decline>0?'−':'+')+F(Math.abs(r.decline),0)+'%':'') : '';
   $('calcEgfr').textContent = calc;
   var h='';
   h+='<div class="verdict" style="--cls:var(--c-'+c+')"><div class="k">Esito</div><div class="cls"><span class="code">'+(c==='MMG'?'MMG':c==='INC'?'—':c)+'</span><span class="name">'+esc(meta.label)+'</span></div><div class="when">'+esc(meta.time)+(c==='PS'?' · contatta il Pronto Soccorso o il nefrologo di guardia; non usare l\'impegnativa ordinaria':'')+'</div>'+(sinMore?'<div class="sin">Secondo i <strong>criteri minimi SIN 2026</strong> '+((c==='MMG'||c==='INC')?'l\'invio è indicato':'la priorità è più alta')+': classe <strong>'+r.sin.cls+'</strong> ('+esc(CL[r.sin.cls].time)+'). Vedi sotto.</div>':'')+'</div>';
+  if(unread.length) h+='<div class="panel unread" role="alert"><h2>Valori non letti</h2><ul class="notes">'+unread.map(function(u){return '<li><strong>'+esc(u.name)+' «'+esc(u.raw)+'»</strong>: non è stato usato nel calcolo; '+esc(u.why)+'.</li>';}).join('')+'</ul></div>';
   var eShow = r.paed ? r.egfrPed : r.egfr;
   h+='<div class="nums"><div><b>'+(eShow!=null?F(eShow,0):'—')+'</b><span>eGFR'+(r.paed?' (Schwartz)':'')+'</span></div><div><b>'+(r.g?r.g+(r.a||''):'—')+'</b><span>Categoria</span></div><div><b>'+Pc(r.kfre2)+'</b><span>KFRE 2 anni</span></div><div><b>'+Pc(r.kfre5)+'</b><span>KFRE 5 anni</span></div></div>';
   if(r.hits.length){
@@ -1353,7 +1371,7 @@ function run(){
 document.querySelectorAll('[data-ex]').forEach(function(b){b.addEventListener('click',function(){load(EX[+b.dataset.ex]);});});
 $('f').addEventListener('input',run); $('f').addEventListener('change',run);
 $('f').addEventListener('submit',function(e){e.preventDefault();});
-load(EX[0]);
+load({});
 })();
 </script>
 <script>
